@@ -1,0 +1,555 @@
+{
+ "version": 1,
+ "site": {
+  "name": "Laura Riego Cànaves",
+  "marquee": "COMMUNITY MANAGEMENT · SOCIAL MEDIA · CONTENT CREATION · INFLUENCER MARKETING · EVENTS · PR · COMMUNICATIONS · STRATEGY · MOODBOARDS · WEB DESIGN"
+ },
+ "cover": {
+  "image": "img/cover-back.webp",
+  "title": "riego studio"
+ },
+ "back": {
+  "image": "img/cover-front.webp",
+  "title": "riego studio"
+ },
+ "pages": [
+  {
+   "id": "about",
+   "layout": "about",
+   "label": "Hi:)",
+   "title": "I’m Laura,",
+   "subtitle": "Creative Comms and Marketing Specialist",
+   "text": "Riego Studio is a creative studio for food, travel, hospitality and design-led brands. It does content, social media and communities, illustration, brand design and strategy, with events coming soon. It’s driven by curiosity: tasting, travelling, collecting ideas and making them grow.",
+   "skillsLabel": "(I) My skills",
+   "skills": [
+    "Curious",
+    "Open-minded",
+    "Adaptable",
+    "Committed",
+    "Collaborative",
+    "Creative thinker",
+    "Easy going",
+    "Reliable",
+    "Problem solver",
+    "Critical thinker",
+    "Active listener",
+    "Fast learner"
+   ]
+  },
+  {
+   "id": "food",
+   "layout": "food",
+   "items": [
+    {
+     "n": 12,
+     "image": "img/food-12.webp"
+    },
+    {
+     "n": 3,
+     "image": "img/food-3.webp"
+    },
+    {
+     "n": 2,
+     "image": "img/food-2.webp"
+    },
+    {
+     "n": 4,
+     "image": "img/food-4.webp"
+    },
+    {
+     "n": 11,
+     "image": "img/food-11.webp"
+    },
+    {
+     "n": 10,
+     "image": "img/food-10.webp"
+    },
+    {
+     "n": 5,
+     "image": "img/food-5.webp"
+    },
+    {
+     "n": 1,
+     "image": "img/food-1.webp"
+    },
+    {
+     "n": 7,
+     "image": "img/food-7.webp"
+    },
+    {
+     "n": 8,
+     "image": "img/food-8.webp"
+    },
+    {
+     "n": 9,
+     "image": "img/food-9.webp"
+    },
+    {
+     "n": 6,
+     "image": "img/food-6.webp"
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "layout": "projects-list",
+   "label": "(II)",
+   "title": "Projects",
+   "text": "From branding and digital marketing to events and creative campaigns, these projects reflect the way I like to work: combining strategy with creativity to build experiences that people genuinely connect with."
+  },
+  {
+   "id": "projects-grid",
+   "layout": "projects-grid"
+  },
+  {
+   "id": "radisson-hotels-group",
+   "layout": "project",
+   "name": "Radisson Hotels Group",
+   "thumb": "img/grid-patio.webp",
+   "tags": "PR · Influencer marketing · Email marketing · Marketing and communications · Seasonal promotional strategies",
+   "text": "Managed the end-to-end press release process for Radisson Hotel Group, overseeing design, layout, asset distribution, and coordination with media and agencies across Europe, Asia Pacific, the Middle East, and Africa. Developed influencer campaign strategies, managed creator partnerships and the Creator Hub programme, and supported international press trips while tracking media coverage, campaign performance, and earned media value to strengthen global brand visibility.",
+   "stats": [
+    {
+     "value": "4",
+     "label": "continents of media and agency partners"
+    },
+    {
+     "value": "80+",
+     "label": "press releases"
+    },
+    {
+     "value": "3",
+     "label": "influencer events supported"
+    },
+    {
+     "value": "8",
+     "label": "creator partnerships across 2 seasonal campaigns"
+    }
+   ],
+   "media": {
+    "mode": "rows",
+    "shrink": 1,
+    "rows": [
+     [
+      {
+       "type": "video",
+       "src": "video/radisson-2.mp4",
+       "poster": "img/p/radisson-video-2-poster.webp",
+       "ar": 1.5875
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/radisson-2.webp",
+       "ar": 0.7952755905511811
+      },
+      {
+       "type": "video",
+       "src": "video/radisson-3.mp4",
+       "poster": "img/p/radisson-video-3-poster.webp",
+       "ar": 0.85
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/radisson-wide.webp",
+       "ar": 4.0242130750605325
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "spotlight-comunicaci-n",
+   "layout": "project",
+   "name": "Spotlight Comunicación",
+   "thumb": "img/grid-food.webp",
+   "tags": "Community management · Content creation · Influencer marketing · Media outreach · Events · Communication strategy · Shootings",
+   "text": "Managed digital marketing and community management for 15+ luxury hospitality brands, creating content, supporting photoshoots, coordinating campaigns and influencer activations, and overseeing social media production. Managed the agency’s Instagram and website, increasing followers by 30% and engagement by 25%, while supporting over 30 creator collaborations and tracking campaign performance.",
+   "stats": [
+    {
+     "value": "15+",
+     "label": "luxury hospitality brands"
+    },
+    {
+     "value": "30+",
+     "label": "creator collaborations"
+    },
+    {
+     "value": "30%",
+     "label": "increase in followers"
+    },
+    {
+     "value": "25%",
+     "label": "increase in engagement"
+    }
+   ],
+   "media": {
+    "mode": "tiles",
+    "cols": 3,
+    "ar": 0.8,
+    "items": [
+     {
+      "type": "video",
+      "src": "video/spotlight-1.mp4",
+      "poster": "img/p/spotlight-video-1-poster.webp",
+      "ar": 0.8022222222222222
+     },
+     {
+      "type": "video",
+      "src": "video/spotlight-2.mp4",
+      "poster": "img/p/spotlight-video-2-poster.webp",
+      "ar": 0.7133333333333334,
+      "pos": "50% 20%"
+     },
+     {
+      "type": "image",
+      "src": "img/p/spotlight-3.webp",
+      "ar": 0.8221757322175732
+     },
+     {
+      "type": "image",
+      "src": "img/p/spotlight-4.webp",
+      "ar": 0.7998643147896879
+     },
+     {
+      "type": "video",
+      "src": "video/spotlight-3.mp4",
+      "poster": "img/p/spotlight-video-3-poster.webp",
+      "ar": 0.8044444444444444
+     },
+     {
+      "type": "image",
+      "src": "img/p/spotlight-6.webp",
+      "ar": 0.8204592901878914
+     }
+    ]
+   }
+  },
+  {
+   "id": "tedxie-madrid",
+   "layout": "project",
+   "name": "TEDxIE Madrid",
+   "thumb": "img/grid-tedx.webp",
+   "tags": "Team management · Social media · Content creation · Event creation & set up · Merchandising",
+   "text": "Led the creative direction for TEDxIE Madrid by developing branding, digital campaigns, and promotional content. Designed merchandise, managed event communications and content creation, contributed to speaker selection, and oversaw the live event setup and content capture to deliver a cohesive and engaging brand experience.",
+   "stats": [
+    {
+     "value": "400+",
+     "label": "attendees"
+    },
+    {
+     "value": "5",
+     "label": "team members led"
+    }
+   ],
+   "media": {
+    "mode": "rows",
+    "shrink": 1,
+    "rows": [
+     [
+      {
+       "type": "image",
+       "src": "img/p/tedxie-1.webp",
+       "ar": 0.8
+      },
+      {
+       "type": "image",
+       "src": "img/p/tedxie-2.webp",
+       "ar": 1.5015015015015014
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/tedxie-3.webp",
+       "ar": 0.8
+      },
+      {
+       "type": "image",
+       "src": "img/p/tedxie-4.webp",
+       "ar": 1.5015015015015014
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/tedxie-5.webp",
+       "ar": 1.5015015015015014
+      },
+      {
+       "type": "image",
+       "src": "img/p/tedxie-6.webp",
+       "ar": 1.5003750937734435
+      },
+      {
+       "type": "image",
+       "src": "img/p/tedxie-7.webp",
+       "ar": 1.5015015015015014
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tails-com",
+   "layout": "project",
+   "name": "Tails.com",
+   "thumb": "img/grid-tails.webp",
+   "tags": "Community management · Social media · Content creation · Influencer marketing · Reporting · Illustration",
+   "text": "Managed community management for the Tails.com social media accounts, alongside creating content for stories and posts, including Pet of the Week features and personalised pet illustrations. Ran the brand’s Facebook group community, creating content and engaging with members, while coordinating influencer partnerships and preparing performance reports to track engagement and campaign results.",
+   "stats": [
+    {
+     "value": "41",
+     "label": "personalised illustrations"
+    }
+   ],
+   "media": {
+    "mode": "rows",
+    "shrink": 0.82,
+    "rows": [
+     [
+      {
+       "type": "igpost",
+       "src": "video/tails.mp4",
+       "poster": "img/p/tails-video-poster.webp",
+       "ar": 0.5,
+       "avatar": "img/p/tails-avatar.png",
+       "handle": "tails.com_uk",
+       "caption": "Bonfire Night can be scary for our dogs! 🎆🐶 Here are a few simple tips…",
+       "likes": "80 likes",
+       "date": "November 4"
+      },
+      {
+       "type": "image",
+       "src": "img/p/tails-zara.webp",
+       "ar": 0.707
+      },
+      {
+       "type": "stories",
+       "images": [
+        "img/p/tails-stories/story-1.webp",
+        "img/p/tails-stories/story-2.webp",
+        "img/p/tails-stories/story-3.webp",
+        "img/p/tails-stories/story-4.webp",
+        "img/p/tails-stories/story-5.webp",
+        "img/p/tails-stories/story-6.webp",
+        "img/p/tails-stories/story-7.webp"
+       ],
+       "avatar": "img/p/tails-avatar.png",
+       "handle": "tails.com_uk",
+       "ar": 0.5
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/tails-petweek.webp",
+       "ar": 1.9607843137254901
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "coffee-book",
+   "layout": "project",
+   "name": "Coffee Book",
+   "thumb": "img/grid-coffeebook.webp",
+   "tags": "Market research · Branding · Visual identity · UI design · UX design · App design",
+   "text": "Conducted market research and created the branding and UI/UX design for Coffee Book’s ordering app, giving the café’s customers an easy way to browse the full menu, discover the latest offers and place orders in a few taps. Designed the app’s visual language, mapped the user journey from menu to checkout, and crafted an interface that feels intuitive, warm and true to the café.",
+   "stats": [],
+   "media": {
+    "mode": "phone-chair",
+    "video": "video/coffeebook-app.mp4",
+    "poster": "img/p/coffeebook-app-poster.webp"
+   }
+  },
+  {
+   "id": "beefeater-gin-lemon",
+   "layout": "project",
+   "name": "Beefeater Gin & Lemon",
+   "thumb": "img/grid-gin.webp",
+   "tags": "Launch strategy · Owned, paid and earned media · Influencer marketing · Email marketing · Customer experience",
+   "text": "Developed the launch strategy for Beefeater Lemon in Spain, creating a campaign targeting a young, trend-conscious audience. Designed concepts for an interactive website, influencer collaborations, Spotify playlists, supermarket activations, social media content, and paid and owned media campaigns to increase brand awareness and drive engagement.",
+   "stats": [],
+   "media": {
+    "mode": "rows",
+    "shrink": 1,
+    "rows": [
+     [
+      {
+       "type": "image",
+       "src": "img/p/beefeater-left.webp",
+       "ar": 0.6142533936651584,
+       "contain": true
+      },
+      {
+       "type": "image",
+       "src": "img/p/beefeater-main.webp",
+       "ar": 1.1568123393316196,
+       "contain": true
+      },
+      {
+       "type": "image",
+       "src": "img/p/beefeater-right.webp",
+       "ar": 0.49666666666666665,
+       "contain": true
+      }
+     ],
+     [
+      {
+       "type": "video",
+       "src": "video/beefeater-oep.mp4",
+       "poster": "img/p/beefeater-video-poster.webp",
+       "ar": 1.7777777777777777
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mango",
+   "layout": "project",
+   "name": "Mango",
+   "thumb": "img/grid-field.webp",
+   "tags": "Crisis communication strategy · KOLs · PR · Partnerships",
+   "text": "Developed a corporate communication strategy for Mango across the UK, France, and Turkey to strengthen media engagement, brand visibility, and crisis preparedness. Conducted market research, identified communication challenges, and designed localized strategies including media relations, ambassador initiatives, academic and corporate partnerships, and a proactive crisis communication framework to enhance brand credibility and stakeholder trust.",
+   "stats": [],
+   "media": {
+    "mode": "collage",
+    "ar": 1.0684474123539232,
+    "items": [
+     {
+      "type": "image",
+      "src": "img/p/mango-1.webp",
+      "pos": "top",
+      "x": -1.72,
+      "y": 38.65,
+      "w": 119.69,
+      "h": 56.34
+     },
+     {
+      "type": "image",
+      "src": "img/p/mango-2.webp",
+      "contain": true,
+      "x": -18.05,
+      "y": 0.42,
+      "w": 90.63,
+      "h": 54.42
+     },
+     {
+      "type": "image",
+      "src": "img/p/mango-3.webp",
+      "x": 67.27,
+      "y": 0,
+      "w": 32.58,
+      "h": 100
+     }
+    ]
+   }
+  },
+  {
+   "id": "let-s-cook",
+   "layout": "project",
+   "name": "Let’s Cook",
+   "thumb": "img/grid-cocktail.webp",
+   "tags": "Brand strategy · Events · Customer experience · Website and merchandising design · Advertising",
+   "text": "Developed a brand strategy to increase awareness and engagement for the culinary platform “Let’s Cook”. Redesigned the website, ingredient boxes, and overall user experience, designed merchandising, created concepts for events and brand collaborations, and developed advertising and communication materials to strengthen brand visibility, spark interest, and foster a more engaged community.",
+   "stats": [],
+   "media": {
+    "mode": "rows",
+    "shrink": 1,
+    "rows": [
+     [
+      {
+       "type": "image",
+       "src": "img/p/letscook-banner.webp",
+       "ar": 1.5003750937734435
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/letscook-chicken.webp",
+       "ar": 0.7069042316258352
+      },
+      {
+       "type": "image",
+       "src": "img/p/letscook-center.webp",
+       "ar": 1.7768331562167907
+      }
+     ],
+     [
+      {
+       "type": "image",
+       "src": "img/p/letscook-l.webp",
+       "ar": 1.4144271570014144
+      },
+      {
+       "type": "image",
+       "src": "img/p/letscook-r.webp",
+       "ar": 1.4144271570014144
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "illustrations",
+   "layout": "project",
+   "name": "Illustrations",
+   "thumb": "img/grid-illustrations.webp",
+   "tags": "Digital illustration · Hand drawing · Character design · Personal work",
+   "text": "A collection of my more personal, creative work. From digital illustration to hand-drawn pieces, it moves between different styles, subjects and techniques, and is where I explore ideas outside of client briefs.",
+   "stats": [],
+   "media": {
+    "mode": "tiles",
+    "cols": 2,
+    "ar": 0.77,
+    "items": [
+     {
+      "type": "image",
+      "src": "img/p/illustrations.webp",
+      "ar": 0.75
+     },
+     {
+      "type": "image",
+      "src": "img/p/illu-walk.webp",
+      "ar": 0.8
+     },
+     {
+      "type": "video",
+      "src": "video/illu-dogs.mp4",
+      "poster": "img/p/illu-dogs-poster.webp",
+      "ar": 0.7067137809187279
+     },
+     {
+      "type": "image",
+      "src": "img/p/illu-dog.webp",
+      "ar": 0.7496382054992764
+     }
+    ]
+   }
+  },
+  {
+   "id": "receipts",
+   "layout": "photo",
+   "image": "img/p/receipts.webp"
+  },
+  {
+   "id": "contact",
+   "layout": "contact",
+   "label": "(Contact)",
+   "brand": "riego studio",
+   "title": "Pull up\na chair.",
+   "text": "Have an idea you’d like to talk through, or want to know more about me and my work? Let’s sit down and chat it over.",
+   "email": "laura.riegocanaves@gmail.com",
+   "linkedin": "https://www.linkedin.com/in/laura-riego-canaves/",
+   "linkedinText": "Laura Riego Cànaves ↗",
+   "footer": "New projects · Collaborations · Or just to say hello"
+  }
+ ]
+}

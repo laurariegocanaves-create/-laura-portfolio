@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https:; media-src 'self' blob: https:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'self'">
+<title>riego studio · editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b16;--soft:#5d594f;--mute:#9a958a;--line:#e3ded2;--bg:#f6f3ec;--card:#fffdf8;--yellow:#f2c72b;--blue:#8bb3ba;--red:#b8412f;--font:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);font-size:14px;color:var(--ink);background:var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 11px;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pri:hover{background:#000}
+button.ghost{border-color:transparent;background:none}
+button.ghost:hover{border-color:var(--line)}
+button.sm{padding:3px 7px;font-size:12px;border-radius:6px}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=url],input[type=email],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+label.f{display:block;margin-bottom:14px}
+label.f>span,.flabel{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+.hint{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.45}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:14px;cursor:pointer}
+.chk input{width:16px;height:16px}
+
+/* login */
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#a6c9cf 0%,#8bb3ba 70%,#79a3a8 100%)}
+#login::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 7px);pointer-events:none}
+.lbox{position:relative;background:var(--card);border-radius:16px;padding:40px 44px;width:min(420px,92vw);text-align:center;box-shadow:0 30px 60px -20px rgba(20,40,45,.45)}
+.logo{font-weight:800;font-size:38px;letter-spacing:-.045em;color:var(--yellow);-webkit-text-stroke:.4px rgba(0,0,0,.08)}
+.lbox p{color:var(--soft);margin:10px 0 26px;line-height:1.5}
+.lbox .pri{display:inline-flex;gap:10px;align-items:center;padding:11px 20px;font-size:15px;text-decoration:none;border-radius:10px}
+.lbox .err{background:#fbe9e5;color:var(--red);border-radius:8px;padding:10px;margin-bottom:18px;font-size:13px}
+.lbox .small{font-size:12px;color:var(--mute);margin-top:20px}
+.lbox .small a{color:var(--soft)}
+
+/* app */
+#app{display:none;height:100%;grid-template-rows:56px 1fr}
+header{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--card)}
+header .logo{font-size:22px;margin-right:6px}
+header .tag{font-size:12px;color:var(--mute)}
+header .sp{flex:1}
+#status{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:6px}
+#status i{width:8px;height:8px;border-radius:50%;background:#7fb07a;display:inline-block}
+#status.dirty i{background:var(--yellow)}
+#status.busy i{background:var(--blue);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.who{font-size:12px;color:var(--mute)}
+main{display:grid;grid-template-columns:270px minmax(360px,440px) 1fr;min-height:0}
+aside{border-right:1px solid var(--line);overflow:auto;padding:14px 12px 30px}
+.sect{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 6px 6px}
+.pl{list-style:none}
+.pl li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;position:relative}
+.pl li:hover{background:#efebe1}
+.pl li.on{background:var(--card);border-color:var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.pl li.hid{opacity:.45}
+.pl .ic{flex:0 0 34px;height:24px}
+.pl .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .nm small{display:block;font-size:11px;color:var(--mute)}
+.pl .acts{display:none;gap:2px}
+.pl li:hover .acts,.pl li.on .acts{display:flex}
+.pl .acts button{padding:1px 5px;font-size:12px;border-radius:5px;background:none;border-color:transparent}
+.pl .acts button:hover{border-color:var(--line);background:#fff}
+.addp{width:100%;margin-top:8px;padding:9px;border-style:dashed;background:none}
+#form{overflow:auto;padding:20px 22px 60px;border-right:1px solid var(--line)}
+#form h2{font-weight:800;font-size:24px;letter-spacing:-.03em;margin-bottom:2px}
+#form .sub{color:var(--mute);font-size:12px;margin-bottom:18px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);margin-bottom:16px}
+.box>.flabel{margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.row>.nf{flex:0 0 auto}
+#pv{position:relative;overflow:hidden;background:#3d3a33}
+#pv .bar{position:absolute;left:0;right:0;top:0;height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#e9e4d8;font-size:12px;background:rgba(0,0,0,.25);z-index:2}
+#pv .bar .sp{flex:1}
+#pv .bar button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff;padding:3px 9px;font-size:12px}
+#pvf{position:absolute;left:0;top:38px;border:0;transform-origin:0 0;background:#4a4a30}
+
+/* media */
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.it{width:112px;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden;font-size:11px}
+.it .th{height:84px;background:#eceae3 center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.it .th video,.it .th img{width:100%;height:100%;object-fit:cover;display:block}
+.it .th .ty{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:1px 5px;font-size:10px}
+.it .ctl{display:flex;flex-wrap:wrap;gap:2px;padding:4px}
+.it .ctl button{flex:1;padding:2px 0;font-size:11px;border-radius:5px;min-width:22px}
+.it .opt{padding:0 6px 6px;display:flex;flex-direction:column;gap:3px}
+.it .opt label{display:flex;gap:4px;align-items:center;color:var(--soft)}
+.it .opt select{padding:2px 4px;font-size:11px;border-radius:5px}
+.add-it{width:112px;min-height:84px;border:1px dashed var(--mute);border-radius:9px;background:none;color:var(--soft);font-size:12px}
+.mrow{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fbfaf6}
+.mrow .rh{display:flex;align-items:center;gap:4px;margin-bottom:6px;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.mrow .rh .sp{flex:1}
+.one{display:flex;gap:12px;align-items:flex-start}
+.one .it{flex:0 0 112px}
+.stat{display:grid;grid-template-columns:90px 1fr auto;gap:6px;margin-bottom:6px}
+
+/* layout chooser */
+#dlg{position:fixed;inset:0;background:rgba(29,27,22,.45);display:none;align-items:center;justify-content:center;z-index:50}
+#dlg .in{background:var(--bg);border-radius:16px;padding:24px;width:min(860px,94vw);max-height:88vh;overflow:auto}
+#dlg h3{font-weight:800;font-size:22px;letter-spacing:-.03em;margin-bottom:4px}
+#dlg .sub{color:var(--mute);font-size:13px;margin-bottom:16px}
+.lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.lay{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.lay:hover{border-color:var(--ink)}
+.lay svg{width:100%;height:auto}
+.lay b{font-weight:600}
+.lay span{font-size:12px;color:var(--mute);line-height:1.4}
+.lay .new{display:inline-block;background:var(--yellow);color:var(--ink);border-radius:4px;font-size:10px;padding:0 5px;margin-left:6px;vertical-align:middle}
+#dlg .foot{display:flex;justify-content:flex-end;margin-top:16px;gap:8px}
+.hist{list-style:none}
+.hist li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.hist li div{flex:1}
+.hist small{color:var(--mute)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;opacity:0;transition:.25s;z-index:60;max-width:90vw;font-size:13px}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#toast a{color:var(--yellow)}
+.demo{background:var(--yellow);border-radius:6px;padding:2px 8px;font-size:12px}
+@media (max-width:1100px){main{grid-template-columns:230px 1fr}#pv{display:none}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="lbox">
+    <div class="logo">riego studio</div>
+    <p>Editor for your portfolio. Only your GitHub account can get in.</p>
+    <div class="err" id="lerr" hidden></div>
+    <a class="pri" id="lbtn" href="/api/login"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Sign in with GitHub</a>
+    <div class="small">Just want to look around? <a href="?demo">Open the editor without saving</a></div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <span class="logo">riego studio</span><span class="tag">editor</span>
+    <span id="demoTag" class="demo" hidden>Look-around mode: changes can’t be published</span>
+    <span class="sp"></span>
+    <span id="status"><i></i><span>Up to date</span></span>
+    <button class="ghost sm" id="bUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+    <button class="ghost sm" id="bHist">History</button>
+    <button class="ghost sm" id="bDiscard">Discard changes</button>
+    <button id="bTest">Publish to test version</button>
+    <button class="pri" id="bLive">Publish live</button>
+    <span class="who" id="who"></span>
+    <button class="ghost sm" id="bOut">Log out</button>
+  </header>
+  <main>
+    <aside id="side"></aside>
+    <section id="form"></section>
+    <section id="pv"><div class="bar"><span>Preview</span><span id="pvlab"></span><span class="sp"></span><button id="pvPrev">‹</button><button id="pvNext">›</button><button id="pvOpen">Open big</button></div><iframe id="pvf" title="Preview"></iframe></section>
+  </main>
+</div>
+
+<div id="dlg"><div class="in" id="dlgIn"></div></div>
+<div id="toast"></div>
+<input type="file" id="file" hidden>
+
+<script>
+'use strict';
+const OWNER='laurariegocanaves-create', REPO='-laura-portfolio', BRANCH='main', TEST='cms-preview', CPATH='content/site.json';
+const TEST_URL='https://laura-portfolio-git-cms-preview-lrc3.vercel.app';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const Q=new URLSearchParams(location.search), DEMO=Q.has('demo');
+let token=null, login='', doc=null, baseSha=null, sel='cover', undo=[], pvSpread=0;
+const pendingURL={};
+
+/* ---------- small helpers ---------- */
+function toast(html,ms=3500){const t=$('#toast');t.innerHTML=html;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms);}
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const slug=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'file';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const src=s=>!s?'':pendingURL['/'+s]?pendingURL['/'+s]:s.startsWith('pending:')?(pendingURL[s.slice(8).split('.')[0]]||''):/^(https?:|blob:|data:|\/)/.test(s)?s:'/'+s;
+
+/* ---------- pending uploads live in IndexedDB until published ---------- */
+const idb=new Promise((res,rej)=>{const r=indexedDB.open('riego-cms',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+async function idbDo(mode,fn){const db=await idb;return new Promise((res,rej)=>{const tx=db.transaction('files',mode),st=tx.objectStore('files');const r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error);});}
+const idbPut=o=>idbDo('readwrite',s=>s.put(o)), idbGet=id=>idbDo('readonly',s=>s.get(id)), idbDel=id=>idbDo('readwrite',s=>s.delete(id)), idbAll=()=>idbDo('readonly',s=>s.getAll());
+
+/* ---------- GitHub ---------- */
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com'+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}});
+  if(r.status===401){showLogin('Your login has expired. Sign in again: your changes are kept.');throw new Error('expired');}
+  if(!r.ok){const t=await r.text();throw new Error(r.status+' '+t.slice(0,200));}
+  return r.status===204?null:r.json();}
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64enc=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=32768)o+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(o);};
+const blobB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=()=>rej(f.error);f.readAsDataURL(b);});
+
+async function loadRemote(ref=BRANCH){
+  if(DEMO){const r=await fetch('/content/site.json',{cache:'no-cache'});return {json:await r.json(),sha:null};}
+  const f=await gh(`/repos/${OWNER}/${REPO}/contents/${CPATH}?ref=${encodeURIComponent(ref)}`);
+  return {json:JSON.parse(b64dec(f.content)),sha:f.sha};}
+
+/* ---------- layouts ---------- */
+const SVG=(inner)=>`<svg viewBox="0 0 64 40"><rect x="1" y="1" width="30" height="38" rx="1.5" fill="#fffdf8" stroke="#cfc9bb"/><rect x="33" y="1" width="30" height="38" rx="1.5" fill="#fffdf8" stroke="#cfc9bb"/>${inner}</svg>`;
+const T=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="1.6" rx=".8" fill="#b9b3a5"/>`, H=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="3.4" rx="1" fill="#1d1b16"/>`, P=(x,y,w,h,c='#8bb3ba')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="${c}"/>`;
+const LAY={
+ project:{name:'Project',desc:'Two pages: text and numbers on the left, pictures and videos on the right.',icon:SVG(T(5,6,8)+H(5,10,18)+T(5,16,20)+T(5,19,20)+T(5,22,14)+P(36,5,11,13)+P(49,5,11,13)+P(36,21,24,14,'#c9a46b'))},
+ about:{name:'About me',desc:'Hello, your title, intro text and a numbered list of skills.',icon:SVG(T(5,6,6)+H(5,10,16)+T(5,16,22)+T(5,19,22)+T(5,25,9)+T(18,25,9)+T(5,28,9)+T(18,28,9))},
+ text:{name:'Text page',desc:'A small label, a big title and a block of text.',isNew:1,icon:SVG(T(5,7,7)+H(5,11,20)+T(5,19,22)+T(5,22,22)+T(5,25,22)+T(5,28,15))},
+ quote:{name:'Big quote',desc:'One sentence, large, in the middle of the page.',isNew:1,icon:SVG(`<rect x="5" y="14" width="22" height="3" rx="1" fill="#1d1b16"/><rect x="5" y="19" width="18" height="3" rx="1" fill="#1d1b16"/>`+T(5,26,8))},
+ photo:{name:'Full photo',desc:'One photo that fills the whole page, edge to edge.',icon:SVG(P(1,1,30,38,'#c9a46b'))},
+ image:{name:'Framed picture',desc:'One picture or video, whole and uncropped, with an optional caption.',isNew:1,icon:SVG(P(6,7,20,22)+T(10,33,12))},
+ 'two-images':{name:'Two pictures',desc:'Two pictures side by side or one above the other, never cropped.',isNew:1,icon:SVG(P(5,10,10,18)+P(17,10,10,18,'#c9a46b'))},
+ gallery:{name:'Gallery',desc:'A grid of equal boxes: 2, 3 or 4 across.',isNew:1,icon:SVG(P(5,5,10,9)+P(17,5,10,9,'#c9a46b')+P(5,16,10,9,'#c9a46b')+P(17,16,10,9)+P(5,27,10,9)+P(17,27,10,9,'#c9a46b'))},
+ video:{name:'Video',desc:'One video, framed or filling the page. Plays when the page is open.',isNew:1,icon:SVG(P(1,1,30,38,'#5d594f')+`<path d="M13 15l9 5-9 5z" fill="#fff"/>`)},
+ numbers:{name:'In numbers',desc:'A title and a list of figures with dotted lines, like a menu.',icon:SVG(T(5,6,6)+H(5,10,16)+T(5,18,14)+T(23,18,4)+T(5,22,14)+T(23,22,4)+T(5,26,14)+T(23,26,4))},
+ contact:{name:'Contact',desc:'“Pull up a chair” page with email, LinkedIn and Instagram.',icon:SVG(T(5,6,6)+T(21,6,6)+H(5,12,12)+H(5,17,10)+T(5,25,20)+T(5,29,20)+T(5,33,20))},
+ 'projects-list':{name:'Projects list',desc:'Title, text and the list of your projects. Fills itself in.',icon:SVG(T(5,6,6)+H(5,10,14)+T(5,16,22)+T(5,21,12)+T(5,25,12)+T(5,29,12)+T(5,33,12))},
+ 'projects-grid':{name:'Projects grid',desc:'3×3 grid of project pictures. Fills itself in.',icon:SVG(P(5,5,6,8)+P(13,5,6,8,'#c9a46b')+P(21,5,6,8)+P(5,16,6,8,'#c9a46b')+P(13,16,6,8)+P(21,16,6,8,'#c9a46b')+P(5,27,6,8)+P(13,27,6,8,'#c9a46b')+P(21,27,6,8))},
+ food:{name:'Food collage',desc:'Your 12 food cut-outs with numbered lines. You can swap each picture.',icon:SVG(`<circle cx="10" cy="11" r="4" fill="#c9a46b"/><circle cx="22" cy="12" r="5" fill="#8bb3ba"/><circle cx="11" cy="25" r="5" fill="#8bb3ba"/><circle cx="22" cy="28" r="4" fill="#c9a46b"/>`)},
+ blank:{name:'Empty page',desc:'Plain paper. Useful to push a page to the other side.',icon:SVG('')}
+};
+const ORDER=['project','about','text','quote','photo','image','two-images','gallery','video','numbers','contact','projects-list','projects-grid','food','blank'];
+function newPage(l){const id=l+'-'+uid();
+  const d={project:{name:'New project',thumb:'',tags:'',text:'',stats:[],media:{mode:'rows',shrink:1,rows:[[]]}},
+   about:{label:'Hi:)',title:'I’m Laura,',subtitle:'',text:'',skillsLabel:'(I) My skills',skills:[]},
+   text:{label:'',title:'Title',text:''},quote:{text:'Your sentence here.',by:''},photo:{image:''},image:{item:null,caption:''},
+   'two-images':{items:[],stack:false},gallery:{items:[],cols:2,ar:0.8},video:{item:null,fill:false},
+   numbers:{label:'(III)',title:'In numbers',items:[{label:'',value:''}]},
+   contact:{label:'(Contact)',brand:'riego studio',title:'Pull up\na chair.',text:'',email:'',linkedin:'',linkedinText:'',instagram:'',instagramText:'',footer:''},
+   'projects-list':{label:'(II)',title:'Projects',text:''},'projects-grid':{},food:{items:Array.from({length:12},(_,i)=>({n:i+1,image:`img/food-${i+1}.webp`}))},blank:{}}[l]||{};
+  return {id,layout:l,...clone(d)};}
+function pageName(pg){return pg.layout==='project'?(pg.name||'Untitled project'):(pg.title||pg.text||'').split('\n')[0].slice(0,40)||LAY[pg.layout]?.name||pg.layout;}
+
+/* ---------- where each page sits in the magazine (same rules as the site) ---------- */
+function spreads(){let f=1;const m={};doc.pages.forEach(pg=>{if(pg.hidden)return;if(pg.layout==='project'){if(f%2===0)f++;m[pg.id]=Math.floor((f+1)/2);f+=2;return;}m[pg.id]=Math.floor((f+1)/2);f++;});if(f%2===0)f++;return {m,back:Math.floor((f+1)/2)};}
+function selSpread(){const s=spreads();if(sel==='cover'||sel==='site')return 0;if(sel==='back')return s.back;return s.m[sel]??0;}
+
+/* ---------- state + draft ---------- */
+function setDoc(next,push=true){if(push){undo.push(JSON.stringify(doc));if(undo.length>80)undo.shift();}doc=next;saveDraft();renderAll();}
+function change(fn){const n=clone(doc);fn(n);setDoc(n);}
+function saveDraft(){localStorage.setItem('riego-cms-draft',JSON.stringify({doc,baseSha,at:Date.now()}));updStatus();}
+let pubDoc='';
+function dirty(){return JSON.stringify(doc)!==pubDoc;}
+function updStatus(text){const s=$('#status');s.className=text?'busy':dirty()?'dirty':'';s.querySelector('span').textContent=text||(dirty()?'Unpublished changes':'Up to date');}
+
+/* ---------- uploads: pictures become light webp files, videos get a poster frame ---------- */
+async function ingest(file){
+  const name=slug(file.name.replace(/\.[^.]+$/,''));
+  if(file.type.startsWith('video/')||/\.(mp4|mov|webm|m4v)$/i.test(file.name)){
+    if(file.size>95e6) throw new Error('This video is over 95 MB. Please export it smaller (for example 1080p) and try again.');
+    const ext=(file.name.match(/\.(mp4|mov|webm|m4v)$/i)||[,'mp4'])[1].toLowerCase();
+    const url=URL.createObjectURL(file), v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src=url;
+    await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=()=>rej(new Error('This video can’t be read here. Please export it as MP4 (H.264).'));});
+    v.currentTime=Math.min(0.1,(v.duration||1)/2); await new Promise(r=>{v.onseeked=r;setTimeout(r,1500);});
+    const c=document.createElement('canvas'), sc=Math.min(1,1400/Math.max(v.videoWidth,v.videoHeight)); c.width=Math.round(v.videoWidth*sc); c.height=Math.round(v.videoHeight*sc);
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    const poster=await new Promise(r=>c.toBlob(r,'image/webp',.82));
+    const vid=name+'-'+uid(), pid=vid+'-poster';
+    await idbPut({id:vid,blob:file,ext}); await idbPut({id:pid,blob:poster,ext:'webp'});
+    pendingURL[vid]=url; pendingURL[pid]=URL.createObjectURL(poster);
+    if(file.size>40e6) toast('That video is large ('+Math.round(file.size/1e6)+' MB). It will work, but a smaller export loads faster for visitors.',6000);
+    return {type:'video',src:`pending:${vid}.${ext}`,poster:`pending:${pid}.webp`,ar:+(v.videoWidth/v.videoHeight).toFixed(4)};}
+  if(!file.type.startsWith('image/')) throw new Error('Please choose a picture (JPG, PNG, WEBP) or a video (MP4).');
+  let bmp; try{bmp=await createImageBitmap(file);}catch(e){throw new Error('This picture format can’t be read here (iPhone HEIC?). Please export it as JPG or PNG.');}
+  const sc=Math.min(1,2400/Math.max(bmp.width,bmp.height)), c=document.createElement('canvas'); c.width=Math.round(bmp.width*sc); c.height=Math.round(bmp.height*sc);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/webp',.86)); const id=name+'-'+uid();
+  await idbPut({id,blob,ext:'webp'}); pendingURL[id]=URL.createObjectURL(blob);
+  return {type:'image',src:`pending:${id}.webp`,ar:+(bmp.width/bmp.height).toFixed(4)};}
+function pick(accept){return new Promise(res=>{const f=$('#file');f.value='';f.accept=accept;f.multiple=false;f.onchange=async()=>{if(!f.files[0])return res(null);
+  updStatus('Preparing file…');try{res(await ingest(f.files[0]));}catch(e){toast(esc(e.message),6000);res(null);}finally{updStatus();}};f.click();});}
+const ACC_ALL='image/*,video/mp4,video/quicktime,video/webm', ACC_IMG='image/*', ACC_VID='video/mp4,video/quicktime,video/webm';
+
+/* ---------- sidebar ---------- */
+function renderSide(){const s=spreads();
+  const li=(key,name,sub,icon,acts='')=>`<li data-sel="${esc(key)}" class="${sel===key?'on':''}${key!=='cover'&&key!=='back'&&key!=='site'&&doc.pages.find(p=>p.id===key)?.hidden?' hid':''}"><span class="ic">${icon}</span><span class="nm">${esc(name)}<small>${esc(sub)}</small></span><span class="acts">${acts}</span></li>`;
+  let h=`<div class="sect">Magazine</div><ul class="pl">`+li('cover',doc.cover.title||'Front cover','Front cover',SVG(P(33,1,30,38,'#8bb3ba')));
+  doc.pages.forEach((pg,i)=>{const L=LAY[pg.layout]||LAY.blank;
+    h+=li(pg.id,pageName(pg),(pg.hidden?'Hidden · ':'')+L.name+(s.m[pg.id]!==undefined?' · spread '+s.m[pg.id]:''),L.icon,
+      `<button data-act="up" data-i="${i}" title="Move up">↑</button><button data-act="down" data-i="${i}" title="Move down">↓</button><button data-act="dup" data-i="${i}" title="Duplicate">⧉</button><button data-act="hide" data-i="${i}" title="${pg.hidden?'Show':'Hide'}">${pg.hidden?'◌':'●'}</button><button data-act="del" data-i="${i}" title="Delete">✕</button>`);});
+  h+=li('back',doc.back.title||'Back cover','Back cover',SVG(P(1,1,30,38,'#8bb3ba')))+`</ul><button class="addp" id="addPage">+ Add a page</button>
+  <div class="sect">Settings</div><ul class="pl">${li('site','Name & moving banner','Top-left name and the scrolling skills band',SVG(T(5,6,10)+P(1,32,62,6,'#e9e4d8')))}</ul>`;
+  $('#side').innerHTML=h;}
+$('#side').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');
+  if(b){e.stopPropagation();const i=+b.dataset.i,a=b.dataset.act;
+    if(a==='up'&&i>0)change(d=>{[d.pages[i-1],d.pages[i]]=[d.pages[i],d.pages[i-1]];});
+    if(a==='down'&&i<doc.pages.length-1)change(d=>{[d.pages[i+1],d.pages[i]]=[d.pages[i],d.pages[i+1]];});
+    if(a==='dup')change(d=>{const c=clone(d.pages[i]);c.id=c.layout+'-'+uid();if(c.name)c.name+=' (copy)';d.pages.splice(i+1,0,c);sel=c.id;});
+    if(a==='hide')change(d=>{d.pages[i].hidden=!d.pages[i].hidden;});
+    if(a==='del'&&confirm('Delete “'+pageName(doc.pages[i])+'”? You can undo this until you publish.'))change(d=>{const g=d.pages.splice(i,1)[0];if(sel===g.id)sel=d.pages[Math.max(0,i-1)]?.id||'cover';});
+    return;}
+  if(e.target.id==='addPage')return openAdd();
+  const l=e.target.closest('li[data-sel]');if(l){sel=l.dataset.sel;renderSide();renderForm();showSpread(selSpread());}});
+
+function openAdd(){$('#dlgIn').innerHTML=`<h3>Add a page</h3><p class="sub">Pick a layout. It goes after the page you have selected. You can change the layout later.</p>
+  <div class="lays">${ORDER.map(k=>`<button class="lay" data-lay="${k}">${LAY[k].icon}<b>${LAY[k].name}${LAY[k].isNew?'<span class="new">new</span>':''}</b><span>${LAY[k].desc}</span></button>`).join('')}</div>
+  <div class="foot"><button data-close>Cancel</button></div>`;$('#dlg').style.display='flex';}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]'))return $('#dlg').style.display='none';
+  const b=e.target.closest('[data-lay]');if(b){const pg=newPage(b.dataset.lay);change(d=>{let at=d.pages.findIndex(p=>p.id===sel);at=sel==='cover'?0:at<0?d.pages.length:at+1;d.pages.splice(at,0,pg);});sel=pg.id;$('#dlg').style.display='none';renderAll();showSpread(selSpread());}
+  const h=e.target.closest('[data-hist]');if(h)loadVersion(h.dataset.hist);});
+
+/* ---------- form ---------- */
+// field kinds: text, area, list, check, select, image, item, items, stats
+const FIELDS={
+ about:[['label','text','Small label'],['title','text','Title'],['subtitle','text','Subtitle'],['text','area','Intro text'],['skillsLabel','text','Skills label'],['skills','list','Skills','One per line. They are numbered and split into two columns.']],
+ project:[['name','text','Project name'],['tags','text','Tags','Separate them with ·  (the first three also show in the projects list)'],['text','area','Description'],['stats','stats','Numbers','Optional. Big figure plus a short label, e.g. 30+ · creator collaborations'],['thumb','image','Picture in the projects grid'],['media','media','Right page: pictures and videos']],
+ text:[['label','text','Small label','e.g. (IV)'],['title','area','Title'],['text','area','Text']],
+ quote:[['text','area','Quote'],['by','text','Small line underneath','Optional']],
+ photo:[['image','image','Photo','Fills the whole page, so edges may be trimmed.']],
+ image:[['item','item','Picture or video','Shown whole, never cropped.'],['caption','text','Caption','Optional']],
+ 'two-images':[['items','items','Pictures or videos','Up to two. Shown whole, never cropped.',2],['stack','check','Put them one above the other']],
+ gallery:[['items','items','Pictures or videos','Each sits in an equal box.'],['cols','select','Boxes across','',[[2,'2'],[3,'3'],[4,'4']]],['ar','select','Box shape','',[[0.8,'Portrait'],[1,'Square'],[1.33,'Landscape']]]],
+ video:[['item','video','Video'],['fill','check','Fill the whole page (edges may be trimmed)']],
+ numbers:[['label','text','Small label'],['title','text','Title'],['items','stats','Figures']],
+ contact:[['label','text','Small label (left)'],['brand','text','Small label (right)'],['title','area','Title','Press Enter for a new line'],['text','area','Text'],['email','text','Email'],['linkedin','text','LinkedIn link'],['linkedinText','text','LinkedIn text'],['instagram','text','Instagram link','Leave empty to hide'],['instagramText','text','Instagram text'],['footer','text','Line at the bottom']],
+ 'projects-list':[['label','text','Small label'],['title','text','Title'],['text','area','Text']],
+ 'projects-grid':[],food:[['items','food','Food pictures','Same positions as now. Use cut-outs on a transparent background (PNG) for the best look.']],blank:[]};
+
+function getP(){return sel==='cover'?doc.cover:sel==='back'?doc.back:sel==='site'?doc.site:doc.pages.find(p=>p.id===sel);}
+function itemCard(m,path,opts={}){const s=m&&src(m.type==='video'||m.type==='igpost'?(m.poster||m.src):m.src);
+  const ty=!m?'':m.type==='video'?'Video':m.type==='igpost'?'Instagram post':m.type==='stories'?'Stories':m.type==='image'?'Picture':'';
+  return `<div class="it"><div class="th">${m&&m.type==='stories'?`<img src="${esc(src((m.images||[])[0]))}" alt="">`:s?`<img src="${esc(s)}" alt="">`:'<span>Empty</span>'}${ty?`<span class="ty">${ty}</span>`:''}</div>
+   <div class="ctl">${opts.move?`<button data-it="left" data-p="${path}" title="Move left">‹</button><button data-it="right" data-p="${path}" title="Move right">›</button>`:''}${opts.rows?`<button data-it="rowup" data-p="${path}" title="Move to the row above">⤒</button><button data-it="rowdown" data-p="${path}" title="Move to the row below">⤓</button>`:''}
+   ${m&&m.type!=='stories'?`<button data-it="replace" data-p="${path}" data-acc="${opts.acc||ACC_ALL}" title="Replace">Replace</button>`:''}${opts.del!==false?`<button data-it="del" data-p="${path}" title="Remove">✕</button>`:''}</div>
+   ${m&&opts.opts!==false&&(m.type==='image'||m.type==='video')?`<div class="opt">${opts.contain!==false?`<label><input type="checkbox" data-itopt="contain" data-p="${path}" ${m.contain?'checked':''}> Show whole</label>`:''}
+   <label>Focus <select data-itopt="pos" data-p="${path}">${[['','Centre'],['50% 15%','Top'],['50% 85%','Bottom'],['15% 50%','Left'],['85% 50%','Right']].map(([v,t])=>`<option value="${v}" ${(m.pos||'')===v||(v==='50% 15%'&&m.pos==='top')?'selected':''}>${t}</option>`).join('')}</select></label></div>`:''}
+   ${m&&m.type==='igpost'?`<div class="opt"><label>Caption</label><input type="text" data-itf="caption" data-p="${path}" value="${esc(m.caption)}"><label>Handle</label><input type="text" data-itf="handle" data-p="${path}" value="${esc(m.handle)}"><label>Likes</label><input type="text" data-itf="likes" data-p="${path}" value="${esc(m.likes)}"><label>Date</label><input type="text" data-itf="date" data-p="${path}" value="${esc(m.date)}"></div>`:''}
+   ${m&&m.type==='stories'?`<div class="opt"><span>${(m.images||[]).length} stories</span><button class="sm" data-it="storyadd" data-p="${path}">+ Add story</button><button class="sm" data-it="storyclear" data-p="${path}">Start again</button></div>`:''}
+   ${m&&m.x!==undefined?`<div class="opt">${['x','y','w','h'].map(k=>`<label>${{x:'Left',y:'Top',w:'Width',h:'Height'}[k]} %<input type="number" step="0.5" data-itnum="${k}" data-p="${path}" value="${m[k]}" style="padding:2px 4px"></label>`).join('')}</div>`:''}</div>`;}
+const addBtn=(path,acc=ACC_ALL,txt='+ Add picture or video')=>`<button class="add-it" data-it="add" data-p="${path}" data-acc="${acc}">${txt}</button>`;
+
+function fieldHTML([k,kind,label,hint,extra],obj,base){const v=obj[k], p=base+'.'+k, H=hint?`<div class="hint">${hint}</div>`:'';
+  if(kind==='text')return `<label class="f"><span>${label}</span><input type="text" data-f="${p}" value="${esc(v)}">${H}</label>`;
+  if(kind==='area')return `<label class="f"><span>${label}</span><textarea data-f="${p}" rows="${k==='title'?2:5}">${esc(v)}</textarea>${H}</label>`;
+  if(kind==='list')return `<label class="f"><span>${label}</span><textarea data-list="${p}" rows="7">${esc((v||[]).join('\n'))}</textarea>${H}</label>`;
+  if(kind==='check')return `<label class="chk"><input type="checkbox" data-c="${p}" ${v?'checked':''}> ${label}</label>`;
+  if(kind==='select')return `<label class="f"><span>${label}</span><select data-s="${p}">${extra.map(([o,t])=>`<option value="${o}" ${String(v)===String(o)?'selected':''}>${t}</option>`).join('')}</select>${H}</label>`;
+  if(kind==='image'){return `<div class="box"><div class="flabel">${label}</div><div class="one">${itemCard(v?{type:'image',src:v}:null,p,{opts:false,del:!!v,acc:ACC_IMG})}${v?'':addBtn(p+'!img',ACC_IMG,'+ Choose picture')}</div>${H}</div>`;}
+  if(kind==='item'||kind==='video'){const acc=kind==='video'?ACC_VID:ACC_ALL;return `<div class="box"><div class="flabel">${label}</div><div class="one">${v?itemCard(v,p,{acc,contain:false}):addBtn(p+'!one',acc,kind==='video'?'+ Choose video':'+ Choose picture or video')}</div>${H}</div>`;}
+  if(kind==='items'){const a=v||[];return `<div class="box"><div class="flabel">${label}</div><div class="items">${a.map((m,i)=>itemCard(m,p+'.'+i,{move:true,contain:false})).join('')}${extra&&a.length>=extra?'':addBtn(p)}</div>${H}</div>`;}
+  if(kind==='stats'){const a=v||[];return `<div class="box"><div class="flabel">${label}</div>${a.map((st,i)=>`<div class="stat"><input type="text" placeholder="15+" data-f="${p}.${i}.value" value="${esc(st.value)}"><input type="text" placeholder="label" data-f="${p}.${i}.label" value="${esc(st.label)}"><button class="sm" data-it="statdel" data-p="${p}.${i}">✕</button></div>`).join('')}<button class="sm" data-it="statadd" data-p="${p}">+ Add</button>${H}</div>`;}
+  if(kind==='food'){return `<div class="box"><div class="flabel">${label}</div><div class="items">${(v||[]).map((it,i)=>`<div><div class="hint" style="margin:0 0 3px">(${it.n})</div>${itemCard({type:'image',src:it.image},p+'.'+i+'.image',{opts:false,del:false,acc:ACC_IMG})}</div>`).join('')}</div>${H}</div>`;}
+  if(kind==='media')return mediaHTML(v||{mode:'rows',rows:[[]]},p);
+  return '';}
+const MODES=[['rows','Rows of pictures','Whole pictures, never cropped, lined up in rows. Each row fills the width.'],['tiles','Equal boxes','Every picture in a box of the same size.'],['full','One full photo','A single photo filling the page.'],['collage','Collage','Pictures at free positions (in % of the page).'],['phone-chair','Phone on the chair','Your video playing on the phone, on the leather chair (Coffee Book).']];
+function mediaHTML(md,p){let h=`<div class="box"><div class="flabel">Right page: pictures and videos</div><label class="f"><span>Arrangement</span><select data-mode="${p}">${MODES.map(([k,t])=>`<option value="${k}" ${md.mode===k?'selected':''}>${t}</option>`).join('')}</select><div class="hint">${(MODES.find(m=>m[0]===md.mode)||MODES[0])[2]}</div></label>`;
+  if(md.mode==='rows'){(md.rows||[]).forEach((r,ri)=>{h+=`<div class="mrow"><div class="rh">Row ${ri+1}<span class="sp"></span><button class="sm" data-it="rowmoveup" data-p="${p}.rows.${ri}">↑</button><button class="sm" data-it="rowmovedown" data-p="${p}.rows.${ri}">↓</button><button class="sm" data-it="rowdel" data-p="${p}.rows.${ri}">Delete row</button></div><div class="items">${r.map((m,i)=>itemCard(m,`${p}.rows.${ri}.${i}`,{move:true,rows:true})).join('')}${addBtn(`${p}.rows.${ri}`)}</div></div>`;});
+    h+=`<button class="sm" data-it="rowadd" data-p="${p}.rows">+ New row</button><label class="f" style="margin-top:14px"><span>Size: ${Math.round((md.shrink||1)*100)}%</span><input type="range" min="0.6" max="1" step="0.02" data-s="${p}.shrink" value="${md.shrink||1}"></label>`;}
+  if(md.mode==='tiles'||md.mode==='collage'){h+=`<div class="items">${(md.items||[]).map((m,i)=>itemCard(m,`${p}.items.${i}`,{move:true,contain:md.mode==='collage'})).join('')}${addBtn(p+'.items')}</div>`;
+    if(md.mode==='tiles')h+=`<div class="row" style="margin-top:12px"><label class="f"><span>Boxes across</span><select data-s="${p}.cols">${[2,3,4].map(c=>`<option ${+md.cols===c?'selected':''}>${c}</option>`).join('')}</select></label><label class="f"><span>Box shape</span><select data-s="${p}.ar">${[[0.77,'Portrait (tall)'],[0.8,'Portrait'],[1,'Square'],[1.33,'Landscape']].map(([v,t])=>`<option value="${v}" ${+md.ar===v?'selected':''}>${t}</option>`).join('')}</select></label></div>`;
+    else h+=`<div class="hint">Left/Top/Width/Height are in % of the collage area. Negative numbers let a picture go off the edge.</div>`;}
+  if(md.mode==='full')h+=`<div class="one">${md.image?itemCard({type:'image',src:md.image},p+'.image',{opts:false,acc:ACC_IMG}):addBtn(p+'.image!img',ACC_IMG,'+ Choose photo')}</div>`;
+  if(md.mode==='phone-chair')h+=`<div class="one">${md.video?itemCard({type:'video',src:md.video,poster:md.poster},p+'!chair',{opts:false,del:false,acc:ACC_VID}):addBtn(p+'!chair',ACC_VID,'+ Choose screen recording')}</div><div class="hint">A screen recording of an app, portrait.</div>`;
+  return h+'</div>';}
+
+function renderForm(){const o=getP();let h='';
+  if(!o){$('#form').innerHTML='';return;}
+  if(sel==='cover'||sel==='back'){h=`<h2>${sel==='cover'?'Front cover':'Back cover'}</h2><p class="sub">${sel==='cover'?'What people see on the table before opening.':'The last page, seen when closing the magazine.'}</p>`+
+    fieldHTML(['title','text','Title on the cover'],o,sel)+fieldHTML(['image','image','Cover picture'],o,sel);}
+  else if(sel==='site'){h=`<h2>Name & moving banner</h2><p class="sub">Shown on every screen.</p>`+fieldHTML(['name','text','Name (top left)'],o,'site')+fieldHTML(['marquee','area','Moving banner','Separate the words with ·'],o,'site');}
+  else{const L=LAY[o.layout]||LAY.blank;
+    h=`<h2>${esc(pageName(o))}</h2><p class="sub">${L.desc}</p>
+    <label class="f"><span>Layout</span><select data-layout>${ORDER.map(k=>`<option value="${k}" ${o.layout===k?'selected':''}>${LAY[k].name}</option>`).join('')}</select></label>`;
+    if(o.layout==='projects-grid')h+=`<div class="hint" style="margin-bottom:14px">This page fills itself with your projects. To change a picture, open the project and change “Picture in the projects grid”.</div>`;
+    if(o.layout==='projects-list')h+=`<div class="hint" style="margin-bottom:14px">The list of projects fills itself in, in the order of your project pages.</div>`;
+    (FIELDS[o.layout]||[]).forEach(f=>h+=fieldHTML(f,o,'page'));}
+  $('#form').innerHTML=h;}
+
+/* path helpers: "page.media.rows.0.1" relative to selected object */
+function resolve(d,path){const parts=path.split('.');const root=parts.shift();let o=root==='page'?d.pages.find(p=>p.id===sel):d[root];return {o,parts};}
+function getAt(d,path){const {o,parts}=resolve(d,path);return parts.reduce((a,k)=>a==null?a:a[k],o);}
+function setAt(d,path,val){const {o,parts}=resolve(d,path);const last=parts.pop();const t=parts.reduce((a,k)=>a[k],o);t[last]=val;}
+function parentOf(d,path){const parts=path.split('.');const i=+parts.pop();return {arr:getAt(d,parts.join('.')),i,ppath:parts.join('.')};}
+
+let typing=null;
+$('#form').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.f!==undefined||t.dataset.list!==undefined||t.dataset.itf!==undefined||t.dataset.itnum!==undefined||(t.dataset.s!==undefined&&t.type==='range')){
+    // typing: update without re-rendering the form, one undo step per burst
+    if(!typing)undo.push(JSON.stringify(doc)); clearTimeout(typing); typing=setTimeout(()=>typing=null,800);
+    if(t.dataset.f!==undefined)setAt(doc,t.dataset.f,t.value);
+    if(t.dataset.list!==undefined)setAt(doc,t.dataset.list,t.value.split('\n').map(s=>s.trim()).filter(Boolean));
+    if(t.dataset.itf!==undefined)getAt(doc,t.dataset.p)[t.dataset.itf]=t.value;
+    if(t.dataset.itnum!==undefined)getAt(doc,t.dataset.p)[t.dataset.itnum]=parseFloat(t.value)||0;
+    if(t.type==='range'){setAt(doc,t.dataset.s,+t.value);t.previousElementSibling.textContent='Size: '+Math.round(t.value*100)+'%';}
+    saveDraft();renderSide();schedulePreview();}});
+$('#form').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.layout!==undefined){const o=getP();const nl=t.value;change(d=>{const pg=d.pages.find(p=>p.id===sel);const fresh=newPage(nl);for(const k in fresh)if(!['id','layout'].includes(k)&&pg[k]===undefined)pg[k]=fresh[k];pg.layout=nl;});return;}
+  if(t.dataset.c!==undefined)return change(d=>setAt(d,t.dataset.c,t.checked));
+  if(t.dataset.s!==undefined&&t.type!=='range')return change(d=>setAt(d,t.dataset.s,isNaN(+t.value)?t.value:+t.value));
+  if(t.dataset.mode!==undefined)return change(d=>{const md=getAt(d,t.dataset.mode);const all=[...(md.rows||[]).flat(),...(md.items||[])].filter(m=>m&&m.src);md.mode=t.value;
+    if(t.value==='rows'&&!(md.rows&&md.rows.length))md.rows=[all.slice(0,3),all.slice(3)].filter(r=>r.length).length?[all.slice(0,3),all.slice(3)].filter(r=>r.length):[[]];
+    if(t.value==='tiles'){md.items=md.items&&md.items.length?md.items:all.map(m=>({...m}));md.cols=md.cols||2;md.ar=md.ar||0.8;}
+    if(t.value==='collage'){md.items=(md.items&&md.items.length?md.items:all).map((m,i)=>m.x!==undefined?m:{...m,x:(i%2)*50,y:Math.floor(i/2)*34,w:50,h:34});md.ar=md.ar||470/610;}});
+  if(t.dataset.itopt!==undefined)return change(d=>{const m=getAt(d,t.dataset.p);if(t.type==='checkbox'){if(t.checked)m.contain=true;else delete m.contain;}else{if(t.value)m.pos=t.value;else delete m.pos;}});});
+$('#form').addEventListener('click',async e=>{const b=e.target.closest('[data-it]');if(!b)return;const a=b.dataset.it,p=b.dataset.p;
+  if(a==='add'){const m=await pick(b.dataset.acc);if(!m)return;
+    if(p.endsWith('!img'))return change(d=>setAt(d,p.slice(0,-4),m.src));
+    if(p.endsWith('!one'))return change(d=>setAt(d,p.slice(0,-4),m));
+    if(p.endsWith('!chair'))return change(d=>{const md=getAt(d,p.slice(0,-6));md.video=m.src;md.poster=m.poster;});
+    return change(d=>{let arr=getAt(d,p);if(!arr){setAt(d,p,[]);arr=getAt(d,p);}const mm=getAt(d,p.replace(/\.items$|\.rows\.\d+$/,''));if(mm&&mm.mode==='collage')Object.assign(m,{x:10,y:10,w:50,h:40});arr.push(m);});}
+  if(a==='replace'){const m=await pick(b.dataset.acc);if(!m)return;
+    return change(d=>{if(p.endsWith('!chair')){const md=getAt(d,p.slice(0,-6));if(m.type==='video'){md.video=m.src;md.poster=m.poster;}return;}
+      const cur=getAt(d,p);if(typeof cur==='string'||cur==null&&/image|thumb/.test(p))return setAt(d,p,m.src);
+      if(cur&&cur.type==='igpost'){if(m.type==='video'){cur.src=m.src;cur.poster=m.poster;cur.ar=m.ar;}else toast('The Instagram post needs a video.');return;}
+      const keep={};['contain','pos','x','y','w','h'].forEach(k=>{if(cur&&cur[k]!==undefined)keep[k]=cur[k];});setAt(d,p,{...m,...keep});});}
+  if(a==='del')return change(d=>{const cur=getAt(d,p);if(typeof cur==='string'||/\.(image|thumb)$/.test(p)&&!Array.isArray(getAt(d,p.replace(/\.\w+$/,''))))return setAt(d,p,'');
+    const {arr,i}=parentOf(d,p);if(Array.isArray(arr))arr.splice(i,1);else setAt(d,p,null);});
+  if(a==='left'||a==='right')return change(d=>{const {arr,i}=parentOf(d,p);const j=a==='left'?i-1:i+1;if(j>=0&&j<arr.length)[arr[i],arr[j]]=[arr[j],arr[i]];});
+  if(a==='rowup'||a==='rowdown')return change(d=>{const parts=p.split('.');const i=+parts.pop(),ri=+parts.pop();const rows=getAt(d,parts.join('.'));const to=a==='rowup'?ri-1:ri+1;
+    if(to<0)rows.unshift([]);if(to>=rows.length)rows.push([]);const tgt=to<0?0:to;const src0=to<0?ri+1:ri;const m=rows[src0].splice(i,1)[0];rows[tgt].push(m);for(let k=rows.length-1;k>=0;k--)if(!rows[k].length&&rows.length>1)rows.splice(k,1);});
+  if(a==='rowadd')return change(d=>getAt(d,p).push([]));
+  if(a==='rowdel')return change(d=>{const {arr,i}=parentOf(d,p);arr.splice(i,1);if(!arr.length)arr.push([]);});
+  if(a==='rowmoveup'||a==='rowmovedown')return change(d=>{const {arr,i}=parentOf(d,p);const j=a==='rowmoveup'?i-1:i+1;if(j>=0&&j<arr.length)[arr[i],arr[j]]=[arr[j],arr[i]];});
+  if(a==='statadd')return change(d=>{let arr=getAt(d,p);if(!arr){setAt(d,p,[]);arr=getAt(d,p);}arr.push({value:'',label:''});});
+  if(a==='statdel')return change(d=>{const {arr,i}=parentOf(d,p);arr.splice(i,1);});
+  if(a==='storyadd'){const m=await pick(ACC_IMG);if(m)change(d=>getAt(d,p).images.push(m.src));return;}
+  if(a==='storyclear'&&confirm('Remove all stories from this phone?'))return change(d=>{getAt(d,p).images=[];});});
+
+/* ---------- live preview: the real site, fed with your draft ---------- */
+let pvT=null;
+function schedulePreview(){clearTimeout(pvT);pvT=setTimeout(()=>showSpread(selSpread(),true),700);}
+function draftForPreview(){return JSON.parse(JSON.stringify(doc).replace(/"pending:([^"]+)"/g,(_,f)=>JSON.stringify(pendingURL[f.split('.')[0]]||'')).replace(/"(media\/[^"]+)"/g,(m,f)=>pendingURL['/'+f]?JSON.stringify(pendingURL['/'+f]):m));}
+function fitPreview(){const box=$('#pv'),f=$('#pvf');const W=1440,Hh=900,sc=Math.min(box.clientWidth/W,(box.clientHeight-38)/Hh);f.style.width=W+'px';f.style.height=Hh+'px';f.style.transform=`scale(${sc})`;f.style.left=Math.max(0,(box.clientWidth-W*sc)/2)+'px';f.style.top=(38+Math.max(0,(box.clientHeight-38-Hh*sc)/2))+'px';}
+function showSpread(n,force){if(getComputedStyle($('#pv')).display==='none')return;pvSpread=n;$('#pvlab').textContent=n===0?'· front cover':'· spread '+n;
+  $('#pvf').src='/index.html?draft=1&spread='+n+'&r='+(force?Date.now():'');}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.cms!=='ready')return;$('#pvf').contentWindow.postMessage({cms:'draft',content:draftForPreview()},location.origin);});
+$('#pvPrev').onclick=()=>showSpread(Math.max(0,pvSpread-1),true);
+$('#pvNext').onclick=()=>showSpread(Math.min(spreads().back,pvSpread+1),true);
+$('#pvOpen').onclick=()=>{const w=open('/index.html?draft=1&spread='+pvSpread,'_blank');if(!w)return;const h=e=>{if(e.source===w&&e.data&&e.data.cms==='ready')w.postMessage({cms:'draft',content:draftForPreview()},location.origin);};addEventListener('message',h);};
+addEventListener('resize',fitPreview);
+
+/* ---------- publish: one save to GitHub with every new file and the content ---------- */
+async function publish(target){
+  if(DEMO)return toast('This is look-around mode. Sign in to publish.');
+  const live=target===BRANCH;
+  if(live&&!confirm('Publish your changes to the live website?'))return;
+  updStatus(live?'Publishing…':'Sending to test version…');['#bLive','#bTest'].forEach(s=>$(s).disabled=true);
+  try{
+    let json=JSON.stringify(doc,null,1); const ids=[...new Set([...json.matchAll(/"pending:([^"]+)"/g)].map(m=>m[1]))];
+    const month=new Date().toISOString().slice(0,7), tree=[], map={};
+    for(let k=0;k<ids.length;k++){const f=ids[k], id=f.split('.')[0], rec=await idbGet(id);
+      if(!rec){throw new Error('A file you added is missing from this browser. Please add it again.');}
+      updStatus(`Uploading file ${k+1} of ${ids.length}…`);
+      const blob=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:'POST',body:JSON.stringify({content:await blobB64(rec.blob),encoding:'base64'})});
+      const path=`media/${month}/${id}.${rec.ext}`; tree.push({path,mode:'100644',type:'blob',sha:blob.sha}); map['pending:'+f]=path;}
+    for(const k in map)json=json.split(JSON.stringify(k)).join(JSON.stringify(map[k]));
+    updStatus(live?'Publishing…':'Sending to test version…');
+    const main=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`), head=await gh(`/repos/${OWNER}/${REPO}/git/commits/${main.object.sha}`);
+    if(live&&baseSha){const cur=await gh(`/repos/${OWNER}/${REPO}/contents/${CPATH}?ref=${BRANCH}`).catch(()=>null);
+      if(cur&&cur.sha!==baseSha&&!confirm('The website content was changed somewhere else since you started editing. Publish yours anyway (it replaces that change)?'))throw new Error('stopped');}
+    const cblob=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64enc(json+'\n'),encoding:'base64'})});
+    tree.push({path:CPATH,mode:'100644',type:'blob',sha:cblob.sha});
+    const t=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree})});
+    const msg=(live?'Editor: publish':'Editor: test version')+' ('+new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+')';
+    const c=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:'POST',body:JSON.stringify({message:msg,tree:t.sha,parents:[main.object.sha]})});
+    if(live){await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:false})});
+      const saved=JSON.parse(json);
+      for(const k in map)await idbDel(k.slice(8).split('.')[0]).catch(()=>{});
+      const fresh=await gh(`/repos/${OWNER}/${REPO}/contents/${CPATH}?ref=${c.sha}`);baseSha=fresh.sha;
+      // keep showing local copies of the new files until the site has rebuilt
+      for(const k in map)pendingURL['/'+map[k]]=pendingURL[k.slice(8).split('.')[0]];
+      doc=saved;pubDoc=JSON.stringify(doc);undo=[];saveDraft();renderAll();
+      toast('Published. Your website updates in about a minute: <a href="/" target="_blank">open it</a>',8000);}
+    else{const exists=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${TEST}`).catch(()=>null);
+      if(exists)await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${TEST}`,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:true})});
+      else await gh(`/repos/${OWNER}/${REPO}/git/refs`,{method:'POST',body:JSON.stringify({ref:'refs/heads/'+TEST,sha:c.sha})});
+      toast(`Sent to your test version. It’s ready in about a minute: <a href="${TEST_URL}" target="_blank">open test version</a>. The live site has not changed.`,10000);}
+  }catch(e){if(e.message!=='stopped'&&e.message!=='expired')toast('Could not publish: '+esc(e.message),9000);}
+  finally{['#bLive','#bTest'].forEach(s=>$(s).disabled=false);updStatus();}}
+$('#bLive').onclick=()=>publish(BRANCH);
+$('#bTest').onclick=()=>publish(TEST);
+
+/* ---------- history: every publish is kept and can be brought back ---------- */
+$('#bHist').onclick=async()=>{if(DEMO)return toast('Sign in to see the history.');
+  $('#dlgIn').innerHTML='<h3>History</h3><p class="sub">Loading…</p>';$('#dlg').style.display='flex';
+  try{const list=await gh(`/repos/${OWNER}/${REPO}/commits?path=${CPATH}&sha=${BRANCH}&per_page=20`);
+    $('#dlgIn').innerHTML=`<h3>History</h3><p class="sub">Each time the content was published. Open an older version in the editor, check it, then publish it to bring it back.</p><ul class="hist">${list.map(c=>`<li><div>${esc(c.commit.message.split('\n')[0])}<br><small>${new Date(c.commit.author.date).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</small></div><button class="sm" data-hist="${c.sha}">Open in editor</button></li>`).join('')}</ul><div class="foot"><button data-close>Close</button></div>`;}
+  catch(e){$('#dlgIn').innerHTML=`<h3>History</h3><p class="sub">${esc(e.message)}</p><div class="foot"><button data-close>Close</button></div>`;}};
+async function loadVersion(sha){if(dirty()&&!confirm('Replace what you have in the editor with this older version?'))return;
+  const r=await loadRemote(sha);setDoc(r.json);$('#dlg').style.display='none';toast('Older version opened. Publish to make it live again.');showSpread(selSpread(),true);}
+
+$('#bUndo').onclick=()=>{if(!undo.length)return;doc=JSON.parse(undo.pop());saveDraft();renderAll();schedulePreview();};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'&&!e.shiftKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#bUndo').click();}});
+$('#bDiscard').onclick=async()=>{if(!dirty())return toast('Nothing to discard.');if(!confirm('Throw away all changes since your last publish?'))return;
+  doc=JSON.parse(pubDoc);undo=[];saveDraft();renderAll();showSpread(selSpread(),true);};
+$('#bOut').onclick=async()=>{if(dirty()&&!confirm('You have unpublished changes. They stay saved in this browser. Log out?'))return;
+  if(!DEMO)await fetch('/api/logout',{method:'POST'}).catch(()=>{});token=null;location.href='/admin/';};
+addEventListener('beforeunload',e=>{if(!DEMO&&dirty()){e.preventDefault();e.returnValue='';}});
+
+function renderAll(){renderSide();renderForm();updStatus();schedulePreview();}
+function showLogin(msg){$('#app').style.display='none';$('#login').style.display='flex';if(msg){$('#lerr').hidden=false;$('#lerr').textContent=msg;}}
+
+/* ---------- start ---------- */
+(async function start(){
+  if(Q.get('error')){showLogin(Q.get('error'));history.replaceState(null,'','/admin/');return;}
+  if(!DEMO){const r=await fetch('/api/session',{credentials:'same-origin',cache:'no-store'}).catch(()=>null);
+    if(!r||!r.ok){const j=r?await r.json().catch(()=>({})):{};showLogin(j.error||'');return;}
+    const s=await r.json();token=s.token;login=s.login;$('#who').textContent=login;}
+  else{$('#demoTag').hidden=false;['#bLive','#bTest','#bHist'].forEach(s=>$(s).disabled=true);$('#bOut').textContent='Exit';}
+  $('#login').style.display='none';$('#app').style.display='grid';fitPreview();updStatus('Loading…');
+  const r=await loadRemote();pubDoc=JSON.stringify(r.json);
+  const saved=JSON.parse(localStorage.getItem('riego-cms-draft')||'null');
+  // bring back files you added but did not publish yet
+  for(const f of await idbAll().catch(()=>[]))pendingURL[f.id]=URL.createObjectURL(f.blob);
+  if(saved&&saved.doc&&JSON.stringify(saved.doc)!==pubDoc&&confirm('You have changes from last time that were not published. Keep working on them?')){doc=saved.doc;}
+  else doc=r.json;
+  baseSha=r.sha;saveDraft();
+  // tidy: forget stored files that nothing uses any more
+  const used=JSON.stringify(doc);for(const f of await idbAll().catch(()=>[]))if(!used.includes('pending:'+f.id))idbDel(f.id).catch(()=>{});
+  renderAll();showSpread(0,true);})();
+</script>
+</body>
+</html>

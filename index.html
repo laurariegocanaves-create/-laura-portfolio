@@ -227,6 +227,11 @@
   #loader .lg .base{color:rgba(255,255,255,.35)}
   #loader .lg .fill{position:absolute;inset:0;color:var(--yellow);clip-path:inset(0 100% 0 0);animation:charge 1.6s cubic-bezier(.6,.1,.3,1) forwards}
   @keyframes charge{to{clip-path:inset(0 0 0 0)}}
+  /* layouts added with the editor */
+  .lq{display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .lq-t{font-weight:800;font-size:var(--t39);line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+  .lcap-t{position:absolute;left:40px;right:40px;bottom:46px;text-align:center}
+  .lvid{position:absolute;inset:0;overflow:hidden}.lvid video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body><div id="loader" aria-hidden="true"><div class="lg"><span class="base">riego studio</span><span class="fill">riego studio</span></div></div><div id="table"></div>
@@ -241,53 +246,22 @@
 <div class="marquee"><div id="mq"></div></div>
 
 <script>
-const SK=['Curious','Open-minded','Adaptable','Committed','Collaborative','Creative thinker','Easy going','Reliable','Problem solver','Critical thinker','Active listener','Fast learner'];
-const V=(src,poster)=>({v:src,poster});
-const PROJECTS=[
- {name:'Radisson Hotels Group',thumb:'img/grid-patio.webp',tags:'PR · Influencer marketing · Email marketing · Marketing and communications · Seasonal promotional strategies',
-  stats:[['4','continents of media and agency partners'],['80+','press releases'],['3','influencer events supported'],['8','creator partnerships across 2 seasonal campaigns']],
-  text:'Managed the end-to-end press release process for Radisson Hotel Group, overseeing design, layout, asset distribution, and coordination with media and agencies across Europe, Asia Pacific, the Middle East, and Africa. Developed influencer campaign strategies, managed creator partnerships and the Creator Hub programme, and supported international press trips while tracking media coverage, campaign performance, and earned media value to strengthen global brand visibility.',
-  rows:[[{v:'video/radisson-2.mp4',poster:'img/p/radisson-video-2-poster.webp',ar:1016/640}],
-        [{i:'img/p/radisson-2.webp',ar:606/762},{v:'video/radisson-3.mp4',poster:'img/p/radisson-video-3-poster.webp',ar:612/720}],
-        [{i:'img/p/radisson-wide.webp',ar:1662/413}]]},
- {name:'Spotlight Comunicación',thumb:'img/grid-food.webp',tags:'Community management · Content creation · Influencer marketing · Media outreach · Events · Communication strategy · Shootings',
-  text:'Managed digital marketing and community management for 15+ luxury hospitality brands, creating content, supporting photoshoots, coordinating campaigns and influencer activations, and overseeing social media production. Managed the agency’s Instagram and website, increasing followers by 30% and engagement by 25%, while supporting over 30 creator collaborations and tracking campaign performance.',
-  stats:[['15+','luxury hospitality brands'],['30+','creator collaborations'],['30%','increase in followers'],['25%','increase in engagement']],
-  tiles:{cols:3,ar:0.8},rows:[[{v:'video/spotlight-1.mp4',poster:'img/p/spotlight-video-1-poster.webp',ar:722/900},{v:'video/spotlight-2.mp4',poster:'img/p/spotlight-video-2-poster.webp',ar:642/900,pos:'50% 20%'},{i:'img/p/spotlight-3.webp',ar:1179/1434}],
-        [{i:'img/p/spotlight-4.webp',ar:1179/1474},{v:'video/spotlight-3.mp4',poster:'img/p/spotlight-video-3-poster.webp',ar:724/900},{i:'img/p/spotlight-6.webp',ar:1179/1437}]]},
- {name:'TEDxIE Madrid',thumb:'img/grid-tedx.webp',tags:'Team management · Social media · Content creation · Event creation & set up · Merchandising',
-  text:'Led the creative direction for TEDxIE Madrid by developing branding, digital campaigns, and promotional content. Designed merchandise, managed event communications and content creation, contributed to speaker selection, and oversaw the live event setup and content capture to deliver a cohesive and engaging brand experience.',
-  stats:[['400+','attendees'],['5','team members led']],
-  rows:[[{i:'img/p/tedxie-1.webp',ar:1080/1350},{i:'img/p/tedxie-2.webp',ar:2000/1332}],
-        [{i:'img/p/tedxie-3.webp',ar:1080/1350},{i:'img/p/tedxie-4.webp',ar:2000/1332}],
-        [{i:'img/p/tedxie-5.webp',ar:2000/1332},{i:'img/p/tedxie-6.webp',ar:2000/1333},{i:'img/p/tedxie-7.webp',ar:2000/1332}]]},
- {name:'Tails.com',thumb:'img/grid-tails.webp',tags:'Community management · Social media · Content creation · Influencer marketing · Reporting · Illustration',
-  stats:[['41','personalised illustrations']],
-  text:'Managed community management for the Tails.com social media accounts, alongside creating content for stories and posts, including Pet of the Week features and personalised pet illustrations. Ran the brand’s Facebook group community, creating content and engaging with members, while coordinating influencer partnerships and preparing performance reports to track engagement and campaign results.',
-  shrink:.82,rows:[[{igpost:1,v:'video/tails.mp4',poster:'img/p/tails-video-poster.webp',ar:287/574},{i:'img/p/tails-zara.webp',ar:707/1000},{ph:1,stories:7,ar:287/574}],
-        [{i:'img/p/tails-petweek.webp',ar:1000/510}]]},
- {name:'Coffee Book',thumb:'img/grid-coffeebook.webp',phone:{v:'video/coffeebook-app.mp4',poster:'img/p/coffeebook-app-poster.webp'},full:'img/p/coffeebook-full.webp',tags:'Market research · Branding · Visual identity · UI design · UX design · App design',
-  text:'Conducted market research and created the branding and UI/UX design for Coffee Book’s ordering app, giving the café’s customers an easy way to browse the full menu, discover the latest offers and place orders in a few taps. Designed the app’s visual language, mapped the user journey from menu to checkout, and crafted an interface that feels intuitive, warm and true to the café.',rows:[[{ar:1},{ar:1}],[{ar:2.05}]]},
- {name:'Beefeater Gin & Lemon',thumb:'img/grid-gin.webp',tags:'Launch strategy · Owned, paid and earned media · Influencer marketing · Email marketing · Customer experience',
-  text:'Developed the launch strategy for Beefeater Lemon in Spain, creating a campaign targeting a young, trend-conscious audience. Designed concepts for an interactive website, influencer collaborations, Spotify playlists, supermarket activations, social media content, and paid and owned media campaigns to increase brand awareness and drive engagement.',
-  rows:[[{i:'img/p/beefeater-left.webp',ar:543/884,contain:1},{i:'img/p/beefeater-main.webp',ar:900/778,contain:1},{i:'img/p/beefeater-right.webp',ar:447/900,contain:1}],
-        [{v:'video/beefeater-oep.mp4',poster:'img/p/beefeater-video-poster.webp',ar:1280/720}]]},
- {name:'Mango',thumb:'img/grid-field.webp',tags:'Crisis communication strategy · KOLs · PR · Partnerships',
-  text:'Developed a corporate communication strategy for Mango across the UK, France, and Turkey to strengthen media engagement, brand visibility, and crisis preparedness. Conducted market research, identified communication challenges, and designed localized strategies including media relations, ambassador initiatives, academic and corporate partnerships, and a proactive crisis communication framework to enhance brand credibility and stakeholder trust.',
-  canvas:{ar:1280/1198,items:[
-    {i:'img/p/mango-1.webp',x:-1.72,y:38.65,w:119.69,h:56.34,pos:'top'},
-    {i:'img/p/mango-2.webp',x:-18.05,y:0.42,w:90.63,h:54.42,contain:1},
-    {i:'img/p/mango-3.webp',x:67.27,y:0,w:32.58,h:100}]}},
- {name:'Let’s Cook',thumb:'img/grid-cocktail.webp',tags:'Brand strategy · Events · Customer experience · Website and merchandising design · Advertising',
-  text:'Developed a brand strategy to increase awareness and engagement for the culinary platform “Let’s Cook”. Redesigned the website, ingredient boxes, and overall user experience, designed merchandising, created concepts for events and brand collaborations, and developed advertising and communication materials to strengthen brand visibility, spark interest, and foster a more engaged community.',
-  rows:[[{i:'img/p/letscook-banner.webp',ar:2000/1333}],
-        [{i:'img/p/letscook-chicken.webp',ar:1587/2245},{i:'img/p/letscook-center.webp',ar:1672/941}],
-        [{i:'img/p/letscook-l.webp',ar:2000/1414},{i:'img/p/letscook-r.webp',ar:2000/1414}]]},
- {name:'Illustrations',thumb:'img/grid-illustrations.webp',tags:'Digital illustration · Hand drawing · Character design · Personal work',
-  text:'A collection of my more personal, creative work. From digital illustration to hand-drawn pieces, it moves between different styles, subjects and techniques, and is where I explore ideas outside of client briefs.',
-  tiles:{cols:2,ar:0.77},rows:[[{i:'img/p/illustrations.webp',ar:1080/1440},{i:'img/p/illu-walk.webp',ar:1080/1350}],
-        [{v:'video/illu-dogs.mp4',poster:'img/p/illu-dogs-poster.webp',ar:800/1132},{i:'img/p/illu-dog.webp',ar:1036/1382}]]}
-];
+async function loadContent(){const q=new URLSearchParams(location.search);
+ const host=parent!==window?parent:window.opener; if(q.has('draft')&&host) return await new Promise(res=>{addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.cms==='draft')res(e.data.content);});host.postMessage({cms:'ready'},location.origin);});
+ const r=await fetch('content/site.json',{cache:'no-cache'}); return await r.json();}
+loadContent().then(boot).catch(e=>{console.error(e);document.getElementById('loader').classList.add('done');});
+function boot(C){
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const br=v=>esc(v).replace(/\n/g,'<br>');
+const url=v=>String(v||'').replace(/[()"'\s]/g,c=>encodeURIComponent(c));
+// content items -> the shapes the page builders below expect
+const L=m=>{m=m||{};const o={ar:+m.ar||1};['contain','pos','x','y','w','h','scale'].forEach(k=>{if(m[k]!==undefined&&m[k]!==''&&m[k]!==false)o[k]=m[k];});
+ if(m.type==='image')o.i=m.src; else if(m.type==='video'){o.v=m.src;o.poster=m.poster||'';}
+ else if(m.type==='igpost')Object.assign(o,{igpost:1,v:m.src,poster:m.poster||'',avatar:m.avatar||'',handle:m.handle||'',caption:m.caption||'',likes:m.likes||'',date:m.date||'',slides:m.slides||7});
+ else if(m.type==='stories')Object.assign(o,{ph:1,stories:(m.images||[]).length,imgs:m.images||[],avatar:m.avatar||'',handle:m.handle||''});
+ return o;};
+const PROJ=C.pages.filter(pg=>pg.layout==='project'&&!pg.hidden);
+const PROJECTS=PROJ.map(pg=>({name:pg.name||'',thumb:pg.thumb||'',tags:pg.tags||''}));
 const MW=470, MH=610, GAP=10;
 function homog(q,w,h){ // map rect (0,0,w,h) onto quad q=[tl,tr,br,bl]
  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q; const dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3;
@@ -299,7 +273,7 @@ function phonePage(p){const ph=p.phone;
  return `<div class="media" style="overflow:hidden"><div class="mk" style="background-image:url(img/p/cb-bg-tan.webp)"><div class="mkv" style="transform:${homog(TAN_Q,443,960)}"><video src="${ph.v}" poster="${ph.poster}" muted loop playsinline preload="none"></video><b class="hidepill"></b></div><img src="img/p/cb-ov-tan.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%"></div></div>`;}
 function mediaEl(m,style,cls=''){if(m.igpost){const ic=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
  const tick=`<svg class="igp-tick" viewBox="0 0 24 24"><path fill="#0095f6" d="M12 1l2.6 2.2 3.4-.5 1 3.3 3 1.7-1.2 3.3 1.2 3.3-3 1.7-1 3.3-3.4-.5L12 23l-2.6-2.2-3.4.5-1-3.3-3-1.7L3.2 13 2 9.7l3-1.7 1-3.3 3.4.5z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
- return `<div class="m tph" style="${style}"><div class="tph-scr igp"><div class="igp-top">${ic('<path d="M15 5l-7 7 7 7"/>')}<b>Posts</b></div><div class="igp-user"><img src="img/p/tails-avatar.png" alt=""><b>tails.com_uk</b>${tick}<span>•••</span></div><div class="igp-media"><video src="${m.v}" poster="${m.poster}" muted loop playsinline preload="none"></video></div><div class="igp-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="igp-act">${ic('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/>')}${ic('<path d="M20.7 11.6A8.7 8.7 0 0 1 8 19.3L3 21l1.6-4.8a8.7 8.7 0 1 1 16.1-4.6z"/>')}${ic('<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>')}${ic('<path d="M22 3 9.2 10.1M22 3l-7.3 18-3.6-8.6L2.5 8.8z"/>')}<span class="igp-sp"></span>${ic('<path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/>')}</div><div class="igp-likes">80 likes</div><div class="igp-cap"><b>tails.com_uk</b> Bonfire Night can be scary for our dogs! 🎆🐶 Here are a few simple tips… <em>more</em></div><div class="igp-date">November 4</div></div><img class="tph-frame" src="img/p/tails-phone.png" alt=""></div>`;}if(m.ph){const n=m.stories; return `<div class="m tph" style="${style}"><div class="tph-scr"><div class="tph-st"><div class="tph-track">${Array.from({length:n},(_,k)=>`<img src="img/p/tails-stories/story-${k+1}.webp" alt="" loading="lazy">`).join('')}</div><div class="tph-bars">${'<i><b></b></i>'.repeat(n)}</div><div class="tph-head"><img src="img/p/tails-avatar.png" alt=""><b>tails.com_uk</b><span>···</span><span>✕</span></div></div><div class="tph-reply"><span>Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></div></div><img class="tph-frame" src="img/p/tails-phone.png" alt=""></div>`;}if(m.contain)cls+=' contain'; if(!m.i&&!m.v)return `<div class="m" style="${style}"></div>`; return m.v?`<div class="m ${cls}" style="${style}"><video src="${m.v}" poster="${m.poster}" muted loop playsinline preload="none"${m.restart?' data-restart="1"':''}></video></div>`
+ return `<div class="m tph" style="${style}"><div class="tph-scr igp"><div class="igp-top">${ic('<path d="M15 5l-7 7 7 7"/>')}<b>Posts</b></div><div class="igp-user"><img src="${m.avatar}" alt=""><b>${esc(m.handle)}</b>${tick}<span>•••</span></div><div class="igp-media"><video src="${m.v}" poster="${m.poster}" muted loop playsinline preload="none"></video></div><div class="igp-dots"><i class="on"></i>${'<i></i>'.repeat(Math.max(0,(m.slides||1)-1))}</div><div class="igp-act">${ic('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/>')}${ic('<path d="M20.7 11.6A8.7 8.7 0 0 1 8 19.3L3 21l1.6-4.8a8.7 8.7 0 1 1 16.1-4.6z"/>')}${ic('<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>')}${ic('<path d="M22 3 9.2 10.1M22 3l-7.3 18-3.6-8.6L2.5 8.8z"/>')}<span class="igp-sp"></span>${ic('<path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/>')}</div><div class="igp-likes">${esc(m.likes)}</div><div class="igp-cap"><b>${esc(m.handle)}</b> ${esc(m.caption)} <em>more</em></div><div class="igp-date">${esc(m.date)}</div></div><img class="tph-frame" src="img/p/tails-phone.png" alt=""></div>`;}if(m.ph){const n=m.stories; return `<div class="m tph" style="${style}"><div class="tph-scr"><div class="tph-st"><div class="tph-track">${Array.from({length:n},(_,k)=>`<img src="${m.imgs[k]}" alt="" loading="lazy">`).join('')}</div><div class="tph-bars">${'<i><b></b></i>'.repeat(n)}</div><div class="tph-head"><img src="${m.avatar}" alt=""><b>${esc(m.handle)}</b><span>···</span><span>✕</span></div></div><div class="tph-reply"><span>Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></div></div><img class="tph-frame" src="img/p/tails-phone.png" alt=""></div>`;}if(m.contain)cls+=' contain'; if(!m.i&&!m.v)return `<div class="m" style="${style}"></div>`; return m.v?`<div class="m ${cls}" style="${style}"><video src="${m.v}" poster="${m.poster}" muted loop playsinline preload="none"${m.restart?' data-restart="1"':''}></video></div>`
   :`<div class="m ${cls}" style="${style}"><img src="${m.i}" alt="" loading="lazy" decoding="async"></div>`;}
 function justify(rows,k=1){ // whole images, no cropping; every row exactly the same width so edges line up
   const sumAr=rows.map(r=>r.reduce((a,m)=>a+m.ar,0));
@@ -321,43 +295,60 @@ function canvas(c){ // original page compositions, scaled into the page
     mediaEl(m,`left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;${m.scale?`transform:scale(${m.scale});`:''}${m.pos?`--pos:${m.pos};`:''}`,m.contain?'contain':'')).join('')}</div>`;}
 const pad2=n=>String(n).padStart(2,'0');
 const F={
- cover:()=>`<div class="cover" style="position:absolute;inset:0;background-image:url(img/cover-back.webp);filter:saturate(.8)"></div>
-   <h1 class="mast">riego studio</h1><div class="barcode"><img src="img/barcode.svg" alt=""></div>`,
- intro:()=>`<div class="pad"><p class="label">Hi:)</p><h2 class="h" style="margin-top:10px">I’m Laura,</h2><div class="rule"></div>
-   <p class="label" style="color:var(--ink)">Creative Comms and Marketing Specialist</p>
-   <p class="body" style="margin-top:22px;max-width:30em">Riego Studio is a creative studio for food, travel, hospitality and design-led brands. It does content, social media and communities, illustration, brand design and strategy, with events coming soon. It’s driven by curiosity: tasting, travelling, collecting ideas and making them grow.</p>
-   <p class="label" style="margin-top:56px">(I) My skills</p><ol class="skills">${SK.map((s,i)=>`<li><span>${i+1}</span>${s}</li>`).join('')}</ol></div>`,
+ cover:()=>`<div class="cover" style="position:absolute;inset:0;background-image:url(${url(C.cover.image)});filter:saturate(.8)"></div>
+   <h1 class="mast">${esc(C.cover.title)}</h1><div class="barcode"><img src="img/barcode.svg" alt=""></div>`,
+ about:(pg)=>`<div class="pad"><p class="label">${esc(pg.label)}</p><h2 class="h" style="margin-top:10px">${br(pg.title)}</h2><div class="rule"></div>
+   <p class="label" style="color:var(--ink)">${esc(pg.subtitle)}</p>
+   ${pg.text?`<p class="body" style="margin-top:22px;max-width:30em">${br(pg.text)}</p>`:''}
+   <p class="label" style="margin-top:${pg.text?56:150}px">${esc(pg.skillsLabel)}</p><ol class="skills">${(pg.skills||[]).map((s,i)=>`<li><span>${i+1}</span>${esc(s)}</li>`).join('')}</ol></div>`,
  food:()=>`<div class="food" id="food" style="position:absolute;inset:0"><svg viewBox="0 0 550 700" id="fsvg"></svg></div>`,
- pindex:()=>`<div class="pad"><p class="label">(II)</p><h2 class="h" style="margin-top:10px">Projects</h2>
-   <p class="body" style="margin-top:16px">From branding and digital marketing to events and creative campaigns, these projects reflect the way I like to work: combining strategy with creativity to build experiences that people genuinely connect with.</p>
-   <ol class="plist">${PROJECTS.map((p,i)=>`<li data-go="${i}"><span class="sub">${i+1} ${p.name}</span><div class="t">${p.ph?'&nbsp;':p.tags.split(' · ').slice(0,3).join(' · ')}</div></li>`).join('')}</ol></div>`,
- pgrid:()=>`<div class="pgrid">${PROJECTS.map((p,i)=>`<div class="cell" data-go="${i}"><div class="ph">${p.thumb?`<img src="${p.thumb}" alt="">`:''}</div><div class="cap">(${i+1}) ${p.name}</div></div>`).join('')}</div>`,
- ptext:(p,i)=>`<div class="pad"><p class="label">(${pad2(i+1)})</p><h2 class="h" style="margin-top:10px">${p.name}</h2><p class="tags">${p.tags}</p>
-   <p class="body">${p.ph?`<span class="label">${p.thumb&&!p.noMedia?'Text to come':'Pictures and text to come'}</span>`:p.text}</p>${p.stats?`<div class="stats">${p.stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`:''}</div>`,
- pmedia:(p)=>p.phone?phonePage(p):p.full?`<div style="position:absolute;inset:0;background:url(${p.full}) center/cover"></div>`:`<div class="media">${p.canvas?canvas(p.canvas):p.tiles?tiles(p.tiles,p.rows.flat()):justify(p.rows,p.shrink||1)}</div>`,
- numbers:()=>`<div class="pad"><p class="label">(III)</p><h2 class="h" style="margin-top:10px">In numbers</h2><ul class="prices">
-   <li>Luxury hospitality brands<span class="dots"></span><b>15+</b></li><li>Creator collaborations<span class="dots"></span><b>60+</b></li><li>Brands worked with<span class="dots"></span><b>20+</b></li></ul></div>`,
- contact:()=>`<div class="pad" style="display:flex;flex-direction:column;justify-content:center"><p class="label">(Contact)</p>
-   <div class="contact"><a href="mailto:laura.riegocanaves@gmail.com">laura.riegocanaves@gmail.com</a><a href="https://www.linkedin.com/in/laura-riego-canaves/">LINKEDIN</a></div></div>`,
- letter:()=>`<div style="position:absolute;inset:0;background:url(img/p/receipts.webp) center/cover"></div>`,
- invite:()=>`<div class="pad inv">
-   <div class="inv-top"><span class="label">(Contact)</span><span class="label">riego studio</span></div>
-   <h2 class="inv-h">Pull up<br>a chair.</h2>
+ 'projects-list':(pg)=>`<div class="pad"><p class="label">${esc(pg.label)}</p><h2 class="h" style="margin-top:10px">${br(pg.title)}</h2>
+   <p class="body" style="margin-top:16px">${br(pg.text)}</p>
+   <ol class="plist">${PROJECTS.map((p,i)=>`<li data-go="${i}"><span class="sub">${i+1} ${esc(p.name)}</span><div class="t">${esc(p.tags.split(' · ').slice(0,3).join(' · '))}</div></li>`).join('')}</ol></div>`,
+ 'projects-grid':()=>`<div class="pgrid">${PROJECTS.map((p,i)=>`<div class="cell" data-go="${i}"><div class="ph">${p.thumb?`<img src="${p.thumb}" alt="">`:''}</div><div class="cap">(${i+1}) ${esc(p.name)}</div></div>`).join('')}</div>`,
+ ptext:(p,i)=>`<div class="pad"><p class="label">(${pad2(i+1)})</p><h2 class="h" style="margin-top:10px">${esc(p.name)}</h2><p class="tags">${esc(p.tags)}</p>
+   <p class="body">${br(p.text)}</p>${p.stats&&p.stats.length?`<div class="stats">${p.stats.map(st=>`<div><b>${esc(st.value)}</b><span>${esc(st.label)}</span></div>`).join('')}</div>`:''}</div>`,
+ pmedia:(md)=>{md=md||{};
+   if(md.mode==='phone-chair')return phonePage({phone:{v:md.video,poster:md.poster||''}});
+   if(md.mode==='full')return `<div style="position:absolute;inset:0;background:url(${url(md.image)}) center/cover"></div>`;
+   if(md.mode==='collage')return `<div class="media">${canvas({ar:+md.ar||1,items:(md.items||[]).map(L)})}</div>`;
+   if(md.mode==='tiles')return `<div class="media">${tiles({cols:+md.cols||2,ar:+md.ar||0.8},(md.items||[]).map(L))}</div>`;
+   const rows=(md.rows||[]).filter(r=>r&&r.length).map(r=>r.map(L)); return `<div class="media">${rows.length?justify(rows,+md.shrink||1):''}</div>`;},
+ numbers:(pg)=>`<div class="pad"><p class="label">${esc(pg.label)}</p><h2 class="h" style="margin-top:10px">${br(pg.title)}</h2><ul class="prices">
+   ${(pg.items||[]).map(it=>`<li>${esc(it.label)}<span class="dots"></span><b>${esc(it.value)}</b></li>`).join('')}</ul></div>`,
+ photo:(pg)=>`<div style="position:absolute;inset:0;background:url(${url(pg.image)}) center/cover"></div>`,
+ contact:(pg)=>`<div class="pad inv">
+   <div class="inv-top"><span class="label">${esc(pg.label)}</span><span class="label">${esc(pg.brand)}</span></div>
+   <h2 class="inv-h">${br(pg.title)}</h2>
    <div class="rule"></div>
-   <p class="inv-lede">Have an idea you’d like to talk through, or want to know more about me and my work? Let’s sit down and chat it over.</p>
+   <p class="inv-lede">${br(pg.text)}</p>
    <dl class="inv-list">
-     <div><dt>Email</dt><dd><a href="mailto:laura.riegocanaves@gmail.com">laura.riegocanaves@gmail.com</a></dd></div>
-     <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/laura-riego-canaves/">Laura Riego Cànaves ↗</a></dd></div>
+     ${pg.email?`<div><dt>Email</dt><dd><a href="mailto:${esc(pg.email)}">${esc(pg.email)}</a></dd></div>`:''}
+     ${pg.linkedin?`<div><dt>LinkedIn</dt><dd><a href="${esc(pg.linkedin)}">${esc(pg.linkedinText||'LinkedIn ↗')}</a></dd></div>`:''}
+     ${pg.instagram?`<div><dt>Instagram</dt><dd><a href="${esc(pg.instagram)}">${esc(pg.instagramText||'Instagram ↗')}</a></dd></div>`:''}
    </dl>
-   <p class="inv-foot label">New projects · Collaborations · Or just to say hello</p></div>`,
- back:()=>`<div class="cover" style="position:absolute;inset:0;background-image:url(img/cover-front.webp);filter:saturate(.75)"></div>
-   <p class="bmast">riego studio</p>`
+   <p class="inv-foot label">${esc(pg.footer)}</p></div>`,
+ // new layouts
+ text:(pg)=>`<div class="pad"><p class="label">${esc(pg.label)}</p><h2 class="h" style="margin-top:10px">${br(pg.title)}</h2>${pg.text?`<div class="rule"></div><p class="body" style="max-width:30em">${br(pg.text)}</p>`:''}</div>`,
+ quote:(pg)=>`<div class="pad lq"><p class="lq-t">${br(pg.text)}</p>${pg.by?`<p class="label">${esc(pg.by)}</p>`:''}</div>`,
+ image:(pg)=>`<div class="media lcap">${pg.item&&pg.item.src?justify([[L(pg.item)]],pg.caption?.92:1):''}</div>${pg.caption?`<p class="label lcap-t">${esc(pg.caption)}</p>`:''}`,
+ 'two-images':(pg)=>{const a=(pg.items||[]).slice(0,2).filter(m=>m&&m.src).map(L);return `<div class="media">${a.length?justify(pg.stack?a.map(m=>[m]):[a]):''}</div>`;},
+ gallery:(pg)=>`<div class="media">${tiles({cols:+pg.cols||2,ar:+pg.ar||0.8},(pg.items||[]).filter(m=>m&&m.src).map(L))}</div>`,
+ video:(pg)=>{const it=pg.item||{};if(!it.src)return '';return pg.fill?`<div class="lvid"><video src="${it.src}" poster="${it.poster||''}" muted loop playsinline preload="none"></video></div>`:`<div class="media">${justify([[L(it)]])}</div>`;},
+ blank:()=>''
 };
-// faces in reading order
-const faces=[F.cover(),F.intro(),F.food(),F.pindex(),F.pgrid()];
-const projectFace=[];
-PROJECTS.forEach((p,i)=>{projectFace.push(faces.length);faces.push(F.ptext(p,i));faces.push(F.pmedia(p));});
-faces.push(F.letter(),F.invite(),F.back());
+// faces in reading order, built from the content file
+const faces=[F.cover()], projectFace=[], faceOf={};
+C.pages.forEach(pg=>{ if(pg.hidden) return;
+  if(pg.layout==='project'){ if(faces.length%2===0) faces.push(''); faceOf[pg.id]=faces.length; projectFace.push(faces.length); faces.push(F.ptext(pg,projectFace.length-1)); faces.push(F.pmedia(pg.media)); return; }
+  if(pg.layout==='food'&&document.getElementById('food')===null&&faces.some(f=>f.includes('id="food"'))){ faces.push(''); return; }
+  faceOf[pg.id]=faces.length; faces.push((F[pg.layout]||F.blank)(pg)); });
+if(faces.length%2===0) faces.push('');
+faces.push(`<div class="cover" style="position:absolute;inset:0;background-image:url(${url(C.back.image)});filter:saturate(.75)"></div>
+   <p class="bmast">${esc(C.back.title)}</p>`);
+let FOODSP=1;
+const firstOf=l=>{const pg=C.pages.find(x=>x.layout===l&&!x.hidden);return pg&&faceOf[pg.id]!==undefined?Math.floor((faceOf[pg.id]+1)/2):-1;};
+FOODSP=firstOf('food');
 const TOTAL=faces.length, book=document.getElementById('book');
 const MOBILE=false; // single-page phone mode switched off: Laura wants the two-page magazine everywhere for now
 if(MOBILE) document.body.classList.add('mobile');
@@ -369,7 +360,7 @@ faces.forEach((html,i)=>{const d=document.createElement('div'); const hard=i===0
 if(!MOBILE) book.appendChild(blank());
 const S=MOBILE?TOTAL:TOTAL/2+1; // spreads incl. closed covers (blank pages either side keep the covers soft)
 
-document.getElementById('mq').textContent='COMMUNITY MANAGEMENT · SOCIAL MEDIA · CONTENT CREATION · INFLUENCER MARKETING · EVENTS · PR · COMMUNICATIONS · STRATEGY · MOODBOARDS · WEB DESIGN · '.repeat(4);
+document.getElementById('mq').textContent=(C.site.marquee.trim().replace(/\s*·\s*$/,'')+' · ').repeat(4); document.querySelector('.bar span').textContent=C.site.name;
 
 // food collage: equal padding to all four page edges, free placement inside
 const FOOD=[[12,40,58,105,105, 70,205,0],[3,188,36,150,150, 300,214,0],[2,404,68,95,95, 452,192,0],
@@ -384,12 +375,12 @@ function fitAxis(get,size,inner){ // find scale s on centres so extent fits inne
   const s=(lo+hi)/2,[a]=ext(s);return v=>PAD+(s*v-a);
 }
 const mx=fitAxis(e=>[e.cx,e.w/2,e.lx],W,W-2*PAD), my=fitAxis(e=>[e.cy,e.h/2,e.ly],H,H-2*PAD);
-const food=document.getElementById('food'), fsvg=document.getElementById('fsvg'); const foodEls=[];
-els.forEach(e=>{
+const food=document.getElementById('food'), fsvg=document.getElementById('fsvg'); const foodEls=[]; const FOODPG=C.pages.find(x=>x.layout==='food'&&!x.hidden)||{items:[]}; const foodImg={}; (FOODPG.items||[]).forEach(it=>foodImg[it.n]=it.image);
+if(food) els.forEach(e=>{
   const cx=mx(e.cx), cy=my(e.cy), lx=mx(e.lx), ly=my(e.ly);
   const it=document.createElement('div'); it.className='item';
   const dl=(foodEls.length*0.07).toFixed(2)+'s'; it.style.cssText=`left:${cx-e.w/2}px;top:${cy-e.h/2}px;width:${e.w}px;height:${e.h}px;--r:${e.r}deg;--d:${dl}`;
-  it.innerHTML=`<img src="img/food-${e.n}.webp" alt="">`; food.appendChild(it);
+  it.innerHTML=`<img src="${foodImg[e.n]||`img/food-${e.n}.webp`}" alt="">`; food.appendChild(it);
   const lab=document.createElement('div'); lab.className='num'; lab.textContent=`(${e.n})`; lab.style.setProperty('--d',dl); lab.style.left=(lx-16)+'px'; lab.style.top=(ly-9)+'px'; food.appendChild(lab);
   // soft curve from under the dish (so it always touches it) to the edge of its number
   const dx=lx-cx, dy=ly-cy, d=Math.hypot(dx,dy), ux=dx/d, uy=dy/d;
@@ -414,12 +405,12 @@ const pageOf=s=>MOBILE?s:2*s;
 let busy=false;
 const pages=[...document.querySelectorAll('#book .page')];
 function setShift(){const pi=pf.getCurrentPageIndex(), sp=spreadOf(pi);
-  if(MOBILE){ wrap.style.setProperty('--shift','0%'); document.getElementById('food').classList.toggle('on',pi===2); return; }
+  if(MOBILE){ wrap.style.setProperty('--shift','0%'); const fd=document.getElementById('food'); fd&&fd.classList.toggle('on',pi===2); return; }
   wrap.style.setProperty('--shift',sp===0?'-25%':sp===S-1?'25%':'0%');
   const frac=pi/(pages.length-2);
   wrap.style.setProperty('--wl',(sp===0?0:2+7*frac).toFixed(1)+'px'); wrap.style.setProperty('--wr',(sp===S-1?0:2+7*(1-frac)).toFixed(1)+'px');
   const closed=sp===0||sp===S-1; const want=closed?'centred':'full'; if(layout!==want){layout=want; fit();} document.getElementById('stackL').style.opacity=closed?0:1; document.getElementById('stackR').style.opacity=closed?0:1;
-  document.getElementById('food').classList.toggle('on',sp===1);}
+  const fd=document.getElementById('food'); fd&&fd.classList.toggle('on',sp===FOODSP);}
 // videos: everything paused while pages move; only the open spread plays once it has landed
 function pauseAll(){document.querySelectorAll('#book video').forEach(v=>{if(!v.paused)v.pause();});}
 function playOpen(){if(window.tphReset)tphReset();const pi=pf.getCurrentPageIndex();
@@ -471,10 +462,10 @@ function goSpread(t){ if(busy) return; const sp=spreadOf(pf.getCurrentPageIndex(
   if(sp===0||sp===S-1){ setTimeout(()=>{layout='full'; fit(); wrap.style.setProperty('--shift','0%');},150); }
   document.getElementById('hint').style.setProperty('--hint',0);
   if(Math.abs(t-sp)===1){ busy=false; go(t>sp?1:-1); } else pf.flip(pageOf(t),'bottom'); }
-const NAV={about:()=>1, projects:()=>2, contact:()=>S-2};
+const NAV={about:()=>firstOf('about')>0?firstOf('about'):1, projects:()=>firstOf('projects-list')>0?firstOf('projects-list'):(firstOf('projects-grid')>0?firstOf('projects-grid'):2), contact:()=>firstOf('contact')>0?firstOf('contact'):S-2};
 document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); a.blur(); goSpread(NAV[a.dataset.nav]());}));
 function markNav(){const sp=spreadOf(pf.getCurrentPageIndex()); document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',
-  (a.dataset.nav==='about'&&sp===1)||(a.dataset.nav==='projects'&&sp>=2&&sp<S-2)||(a.dataset.nav==='contact'&&sp===S-2)));}
+  (a.dataset.nav==='about'&&sp===NAV.about())||(a.dataset.nav==='projects'&&sp>=NAV.projects()&&sp<NAV.contact())||(a.dataset.nav==='contact'&&sp===NAV.contact())));}
 pf.on('flip',markNav);
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',ev=>{ev.stopPropagation(); if(busy) return;
   const fi=projectFace[+el.dataset.go]+(MOBILE?0:1); busy=true; pauseAll(); pf.getSettings().flippingTime=650; pf.flip(fi,'bottom');}));
@@ -551,6 +542,10 @@ document.querySelectorAll('.igp').forEach(p=>{const v=p.querySelector('video'),d
   const tt=y+TOP*h; if(tt<54 && (H-gap)-(BOT*h+y)>0) y+=Math.min(54-tt,(H-gap)-(BOT*h+y)); if(y>0) y=0;
   el.style.backgroundSize=w+'px '+h+'px'; el.style.backgroundPosition=((W-w)/2)+'px '+y+'px';}
  addEventListener('resize',f); setTimeout(f,50); setTimeout(f,400); f();})();
+window.S=S;window.pf=pf;window.goSpread=goSpread;window.cmsReady=true;
+const FS=new URLSearchParams(location.search).get('spread'); if(FS!==null&&+FS>0){const t=Math.min(S-1,+FS); pf.turnToPage(pageOf(t)); setTimeout(()=>{setShift();markNav();playOpen();},60);}
+if(new URLSearchParams(location.search).has('draft')) document.getElementById('loader').classList.add('done');
+}
 </script>
 <script>(function(){var t0=Date.now(),L=document.getElementById('loader');function hide(){setTimeout(function(){L.classList.add('done')},Math.max(0,1800-(Date.now()-t0)))}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(function(){L.classList.add('done')},6000)})();</script>
 </body>
