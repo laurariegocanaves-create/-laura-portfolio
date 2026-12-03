@@ -18,6 +18,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#6a939a">
 <script defer src="/_vercel/insights/script.js"></script>
+<script>window.PHONE=matchMedia("(max-width: 700px)").matches||new URLSearchParams(location.search).has("phone");if(window.PHONE)document.documentElement.classList.add("phone");</script>
 <script src="js/page-flip.browser.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -242,6 +243,36 @@
   .lq-t{font-weight:800;font-size:var(--t39);line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
   .lcap-t{position:absolute;left:40px;right:40px;bottom:46px;text-align:center}
   .lvid{position:absolute;inset:0;overflow:hidden}.lvid video{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* phone: the magazine becomes a scroll of paper cards */
+  html.phone body{overflow-x:hidden;overflow-y:auto;height:auto;min-height:100%;background:#24170e}
+  html.phone body::before{content:"";position:fixed;inset:-30px;background:url(img/coffee-table.webp) 50% 50%/cover;filter:blur(16px) brightness(.5) saturate(.9);z-index:0}
+  html.phone .stage,html.phone #table,html.phone .table,html.phone #magsh,html.phone .hint,html.phone #closeMag{display:none!important}
+  html.phone .bar{padding:13px 16px;font-size:11px;background:rgba(36,23,14,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  html.phone .bar>span{white-space:nowrap}
+  html.phone .bar .links{gap:14px}
+  #ph{position:relative;z-index:1;padding-top:44px}
+  .ph-hero{position:relative;height:min(78vh,640px);background:url(img/coffee-table.webp) 50% 50%/auto 128%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  .ph-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#24170e);pointer-events:none}
+  .ph-hero .phc{width:min(60vw,300px);margin:0;transform:rotate(-2deg);box-shadow:4px 6px 4px rgba(25,10,0,.45),18px 26px 30px rgba(20,8,0,.45)}
+  .ph-cue{position:relative;z-index:2;margin-top:26px;color:#f3efe4;font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .ph-cue i{width:1px;height:26px;background:currentColor;opacity:.7;animation:cue 1.6s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+  .phc{position:relative;width:calc(100vw - 28px);max-width:520px;margin:0 auto 14px;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)}
+  .phc>.pg{position:absolute;left:0;top:0;width:550px;height:700px;transform-origin:0 0;transform:scale(var(--k));overflow:hidden;background-color:var(--pbg);background-image:var(--ptex);background-size:var(--psize)}
+  .phc.flow>.pg{position:relative;width:auto;height:auto;transform:none}
+  .phc.flow{--t13:12px;--t16:15px;--t20:17px;--t25:21px;--t39:31px;--t61:44px}
+  .phc.flow .pad{position:static;inset:auto;padding:30px 24px 34px}
+  .phc.flow .inv-h{margin-top:40px}.phc.flow .inv-foot{margin-top:30px}
+  .phc.flow .lq{min-height:300px}
+  .phc .folio{display:none}
+  .phc.flow .pgrid{position:static;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:16px 12px;padding:24px}
+  .phc.flow .pgrid .cell{display:flex;flex-direction:column}
+  .phc.flow .pgrid .cell .ph{flex:none;aspect-ratio:4/5}
+  .phc.flow .pgrid .cap{font-size:12px;margin-top:6px}
+  .phc.flow .skills{column-gap:12px}
+  .phc.flow .stats{gap:16px 14px}
+  html.phone .marquee{position:relative;z-index:1}
 </style>
 </head>
 <body><div id="loader" aria-hidden="true"><div class="lg"><span class="base">riego studio</span><span class="fill">riego studio</span></div></div><div id="table"></div>
@@ -422,8 +453,8 @@ function setShift(){const pi=pf.getCurrentPageIndex(), sp=spreadOf(pi);
   const closed=sp===0||sp===S-1; const want=closed?'centred':'full'; if(layout!==want){layout=want; fit();} document.getElementById('stackL').style.opacity=closed?0:1; document.getElementById('stackR').style.opacity=closed?0:1;
   const fd=document.getElementById('food'); fd&&fd.classList.toggle('on',sp===FOODSP);}
 // videos: everything paused while pages move; only the open spread plays once it has landed
-function pauseAll(){document.querySelectorAll('#book video').forEach(v=>{if(!v.paused)v.pause();});}
-function playOpen(){if(window.tphReset)tphReset();const pi=pf.getCurrentPageIndex();
+function pauseAll(){if(window.PHONE)return;document.querySelectorAll('#book video').forEach(v=>{if(!v.paused)v.pause();});}
+function playOpen(){if(window.PHONE)return;if(window.tphReset)tphReset();const pi=pf.getCurrentPageIndex();
   pages.forEach((pg,i)=>pg.querySelectorAll('video').forEach(v=>{ if(i===pi||(!MOBILE&&i===pi+1)){ if(v.preload!=='auto'){v.preload='auto';} if(v.paused){try{v.currentTime=0;}catch(e){}} v.play().catch(()=>{}); } else if(!v.paused) v.pause(); }));
   // warm up the next spread's videos so they start instantly
   [pi+2,pi+3].forEach(i=>pages[i]&&pages[i].querySelectorAll('video').forEach(v=>{if(v.preload==='none'){v.preload='metadata';v.load();}}));}
@@ -441,14 +472,14 @@ pf.on('flip',setShift);
 // has been still for a moment AND the page has finished turning (stops trackpad momentum flipping extra pages)
 let acc=0, locked=false, idleT, queued=0;
 function unlockWhenIdle(){ clearTimeout(idleT); idleT=setTimeout(function u(){ if(busy){ idleT=setTimeout(u,20); return; } locked=false; acc=0; },180); }
-addEventListener('wheel',e=>{ e.preventDefault(); const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+addEventListener('wheel',e=>{ if(window.PHONE)return; e.preventDefault(); const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
   unlockWhenIdle();
   if(locked) return;
   acc+=d;
   if(Math.abs(acc)>=40){ if(go(Math.sign(acc))) locked=true; acc=0; } },{passive:false});
-addEventListener('keydown',e=>{ if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1);} if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1);} });
+addEventListener('keydown',e=>{ if(window.PHONE)return; if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1);} if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1);} });
 let tx=0,ty=0; addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
-addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.max(Math.abs(dx),Math.abs(dy))<40)return; go((Math.abs(dy)>Math.abs(dx)?dy:dx)<0?1:-1);},{passive:true});
+addEventListener('touchend',e=>{if(window.PHONE)return;const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.max(Math.abs(dx),Math.abs(dy))<40)return; go((Math.abs(dy)>Math.abs(dx)?dy:dx)<0?1:-1);},{passive:true});
 addEventListener('resize',fit);
 // The blank pages either side of the covers are transparent (so the table shows). When the library reveals one,
 // the page underneath would show through, so we clip that page to the exact opposite of the reveal, every frame.
@@ -544,6 +575,43 @@ document.querySelector('.bar span').addEventListener('click',()=>{ if(spreadOf(p
   if(Math.hypot(e.clientX-dx,e.clientY-dy)>6) return;
   if(e.target.closest('a,button,[data-go],video[controls],input')) return;
   const r=book.getBoundingClientRect(); go(e.clientX>r.left+r.width/2?1:-1); });})();
+
+// phone: every page becomes a card, one under the other, read by scrolling
+function phoneMode(projectFaces){ if(!window.PHONE||document.getElementById('ph')) return;
+ const ph=document.createElement('div'); ph.id='ph'; const all=[...document.querySelectorAll('#book .page')];
+ const vw=Math.min(innerWidth-28,520), cards=[];
+ const mk=(pg,face,flowOK)=>{const c=document.createElement('div'); c.className='phc'; c.dataset.face=face; const inner=pg.querySelector('.pg');
+   const box=document.createElement('div'); box.className='pg'; while(inner.firstChild) box.appendChild(inner.firstChild); c.appendChild(box);
+   const flow=flowOK&&!!box.querySelector(':scope>.pad,:scope>.pgrid');
+   if(flow) c.classList.add('flow'); return c;};
+ const sizeFixed=c=>{const w=c.getBoundingClientRect().width||vw; c.style.setProperty('--k',w/550); c.style.height=(700*w/550)+'px';};
+ all.forEach((pg,i)=>{ if(pg.classList.contains('blank')) return; const face=i-1;
+   if(!pg.querySelector('.pg')||!pg.querySelector('.pg').children.length) return;
+   const onlyFolio=[...pg.querySelector('.pg').children].every(ch=>ch.classList.contains('folio')); if(onlyFolio) return;
+   const c=mk(pg,face,!pg.classList.contains('cover-page')&&!pg.classList.contains('back-page')); cards.push(c);});
+ const hero=document.createElement('section'); hero.className='ph-hero';
+ const cover=cards.shift(); hero.appendChild(cover); hero.insertAdjacentHTML('beforeend','<div class="ph-cue">Scroll<i></i></div>'); ph.appendChild(hero);
+ cards.forEach(c=>ph.appendChild(c));
+ ph.appendChild(document.querySelector('.marquee'));
+ document.body.appendChild(ph);
+ const fixAll=()=>[cover,...cards].forEach(c=>{if(!c.classList.contains('flow'))sizeFixed(c);}); fixAll(); addEventListener('resize',fixAll);
+ // videos play only while you can see them; the food collage draws itself when it scrolls in
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ const el=e.target;
+   if(el.tagName==='VIDEO'){ if(e.isIntersecting){ if(el.preload!=='auto')el.preload='auto'; el.play().catch(()=>{});} else el.pause(); }
+   else if(e.isIntersecting) el.classList.add('on'); }),{threshold:.35});
+ ph.querySelectorAll('video').forEach(v=>{v.preload='metadata';io.observe(v);}); const fd=ph.querySelector('.food'); if(fd) io.observe(fd);
+ // project list + grid jump to the project; the menu jumps to its section; the name goes back to the top
+ const toFace=f=>{const c=ph.querySelector(`.phc[data-face="${f}"]`); if(c) scrollTo({top:c.getBoundingClientRect().top+scrollY-56,behavior:'smooth'});};
+ ph.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(!g) return; e.stopPropagation(); e.preventDefault(); toFace(projectFaces[+g.dataset.go]);},true);
+ const sec={about:'.skills',projects:'.plist',contact:'.inv'};
+ document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();
+   const t=ph.querySelector(sec[a.dataset.nav]); const c=t&&t.closest('.phc'); if(c) scrollTo({top:c.getBoundingClientRect().top+scrollY-56,behavior:'smooth'});},true));
+ document.querySelector('.bar span').addEventListener('click',e=>{e.stopImmediatePropagation();scrollTo({top:0,behavior:'smooth'});},true);
+ const mark=()=>{const y=56;let cur='';for(const k in sec){const t=ph.querySelector(sec[k]);const c=t&&t.closest('.phc');if(c&&c.getBoundingClientRect().top<=y+innerHeight*.4)cur=k;}
+   if(cur==='projects'){const ct=ph.querySelector('.inv');if(ct&&ct.closest('.phc').getBoundingClientRect().top<=y+innerHeight*.4)cur='contact';}
+   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===cur));};
+ addEventListener('scroll',mark,{passive:true}); mark();
+}
 // back to the table: close button, Escape, or clicking the table around the open magazine
 (function(){const close=()=>{ if(document.body.classList.contains('is-open')) goSpread(0); };
  document.getElementById('closeMag').addEventListener('click',e=>{e.stopPropagation();close();});
@@ -561,6 +629,7 @@ document.querySelector('.bar span').addEventListener('click',()=>{ if(spreadOf(p
   const tt=y+TOP*h; if(tt<54 && (H-gap)-(BOT*h+y)>0) y+=Math.min(54-tt,(H-gap)-(BOT*h+y)); if(y>0) y=0;
   el.style.backgroundSize=w+'px '+h+'px'; el.style.backgroundPosition=((W-w)/2)+'px '+y+'px';}
  addEventListener('resize',f); setTimeout(f,50); setTimeout(f,400); f();})();
+phoneMode(projectFace);
 window.S=S;window.pf=pf;window.goSpread=goSpread;window.cmsReady=true;
 const FS=new URLSearchParams(location.search).get('spread'); if(FS!==null&&+FS>0){const t=Math.min(S-1,+FS); pf.turnToPage(pageOf(t)); setTimeout(()=>{setShift();markNav();playOpen();},60);}
 if(new URLSearchParams(location.search).has('draft')) document.getElementById('loader').classList.add('done');

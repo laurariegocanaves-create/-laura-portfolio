@@ -474,12 +474,14 @@
       {
        "type": "image",
        "src": "img/p/letscook-chicken.webp",
-       "ar": 0.7069042316258352
+       "ar": 0.7069042316258352,
+       "contain": true
       },
       {
        "type": "image",
        "src": "img/p/letscook-center.webp",
-       "ar": 1.7768331562167907
+       "ar": 1.7768331562167907,
+       "contain": true
       }
      ],
      [
