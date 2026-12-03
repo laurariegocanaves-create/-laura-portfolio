@@ -66,7 +66,7 @@
   /* shared text styles: one family, two weights, six sizes */
   .pad{position:absolute;inset:48px}
   .label{font-size:var(--t13);color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
-  .h{font-weight:800;font-size:var(--t39);line-height:1.02;letter-spacing:-.03em}
+  .h{font-weight:600;font-size:var(--t39);line-height:1.02;letter-spacing:-.03em}
   .sub{font-weight:600;font-size:var(--t16)}
   .body{font-size:var(--t16);line-height:1.55;color:var(--soft)}
   .rule{width:28px;height:1px;background:var(--ink);margin:20px 0 14px}
@@ -160,7 +160,7 @@
 
   .inv{display:flex;flex-direction:column}
   .inv-top{display:flex;justify-content:space-between;border-bottom:1px solid rgba(22,22,22,.25);padding-bottom:10px}
-  .inv-h{font-weight:800;font-size:var(--t61);line-height:.98;letter-spacing:-.04em;margin-top:120px}
+  .inv-h{font-weight:600;font-size:var(--t61);line-height:.98;letter-spacing:-.04em;margin-top:120px}
   .inv-lede{font-size:var(--t20);line-height:1.45;color:var(--ink);max-width:400px}
   .inv-list{margin-top:34px;border-top:1px solid rgba(22,22,22,.25)}
   .inv-list div{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(22,22,22,.25)}
@@ -215,7 +215,7 @@
   body.is-open #hint{opacity:0}
   #closeMag{position:fixed;left:50%;bottom:calc(var(--banh,50px) + 14px);transform:translateX(-50%);z-index:40;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#2a2620;background:rgba(243,239,228,.92);border:0;border-radius:99px;padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
   body.is-open #closeMag{opacity:1;pointer-events:auto}
-  body.is-open .stage{cursor:zoom-out}
+  .bar>span{cursor:pointer}
 
 
   #loader{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
@@ -534,6 +534,15 @@ document.querySelectorAll('.igp').forEach(p=>{const v=p.querySelector('video'),d
   d.style.background='transparent';}
  setInterval(f,250);addEventListener('resize',f);f();})();
 
+
+// click the name (top left) to go back to the start: the closed magazine on the table
+document.querySelector('.bar span').addEventListener('click',()=>{ if(spreadOf(pf.getCurrentPageIndex())!==0) goSpread(0); });
+// click a page to turn it: right-hand page goes forward, left-hand page goes back (a drag still curls the page as before)
+(function(){let dx=0,dy=0; book.addEventListener('mousedown',e=>{dx=e.clientX;dy=e.clientY;},true);
+ book.addEventListener('click',e=>{ if(!document.body.classList.contains('is-open')) return;
+  if(Math.hypot(e.clientX-dx,e.clientY-dy)>6) return;
+  if(e.target.closest('a,button,[data-go],video[controls],input')) return;
+  const r=book.getBoundingClientRect(); go(e.clientX>r.left+r.width/2?1:-1); });})();
 // back to the table: close button, Escape, or clicking the table around the open magazine
 (function(){const close=()=>{ if(document.body.classList.contains('is-open')) goSpread(0); };
  document.getElementById('closeMag').addEventListener('click',e=>{e.stopPropagation();close();});
