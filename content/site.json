@@ -324,13 +324,15 @@
     "rows": [
      [
       {
-       "type": "image",
-       "src": "img/p/tails-winston.webp",
+       "type": "video",
+       "src": "video/tails-winston.mp4",
+       "poster": "img/p/tails-winston.webp",
        "ar": 0.5625
       },
       {
-       "type": "image",
-       "src": "img/p/tails-recipe.webp",
+       "type": "video",
+       "src": "video/tails-recipe.mp4",
+       "poster": "img/p/tails-recipe.webp",
        "ar": 0.5625
       },
       {
