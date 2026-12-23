@@ -135,27 +135,31 @@
        "type": "video",
        "src": "video/radisson-hugo.mp4",
        "poster": "img/p/radisson-hugo-poster.webp",
-       "ar": 1.3333333333333333
+       "ar": 1.3333333333333333,
+       "cap": "Radisson Collection × @hugovisuals"
       }
      ],
      [
       {
        "type": "image",
        "src": "img/p/radisson-2.webp",
-       "ar": 0.7952755905511811
+       "ar": 0.7952755905511811,
+       "cap": "Radisson Blu · Summer campaign"
       },
       {
        "type": "video",
        "src": "video/radisson-3.mp4",
        "poster": "img/p/radisson-video-3-poster.webp",
-       "ar": 0.85
+       "ar": 0.85,
+       "cap": "Radisson Blu × @eliasandkajsa"
       }
      ],
      [
       {
        "type": "image",
        "src": "img/p/radisson-wide.webp",
-       "ar": 4.0242130750605325
+       "ar": 4.0242130750605325,
+       "cap": "Creator Hub programme"
       }
      ]
     ]
@@ -254,52 +258,61 @@
        "type": "video",
        "src": "video/tedx-leaders.mp4",
        "poster": "img/p/tedx-leaders-poster.webp",
-       "ar": 0.5625
+       "ar": 0.5625,
+       "cap": "Reel · Meet the Leaders"
       },
       {
        "type": "video",
        "src": "video/tedx-engagement.mp4",
        "poster": "img/p/tedx-engagement-poster.webp",
-       "ar": 0.5625
+       "ar": 0.5625,
+       "cap": "Reel · Engagement video"
       },
       {
        "type": "image",
        "src": "img/p/tedxie-1.webp",
-       "ar": 0.8
+       "ar": 0.8,
+       "cap": "Campaign post · Commuting"
       },
       {
        "type": "image",
        "src": "img/p/tedxie-3.webp",
-       "ar": 0.8
+       "ar": 0.8,
+       "cap": "Campaign post · Education"
       }
      ],
      [
       {
        "type": "image",
        "src": "img/p/tedxie-2.webp",
-       "ar": 1.5015015015015014
+       "ar": 1.5015015015015014,
+       "cap": "The team"
       },
       {
        "type": "image",
        "src": "img/p/tedxie-4.webp",
-       "ar": 1.5015015015015014
+       "ar": 1.5015015015015014,
+       "cap": "Digital screen banners"
       }
      ],
      [
       {
        "type": "image",
        "src": "img/p/tedxie-5.webp",
-       "ar": 1.5015015015015014
+       "ar": 1.5015015015015014,
+       "cap": "Event day"
       },
       {
        "type": "image",
        "src": "img/p/tedxie-6.webp",
-       "ar": 1.5003750937734435
+       "ar": 1.5003750937734435,
+       "cap": "Merchandise"
       },
       {
        "type": "image",
        "src": "img/p/tedxie-7.webp",
-       "ar": 1.5015015015015014
+       "ar": 1.5015015015015014,
+       "cap": "On stage"
       }
      ]
     ]
@@ -327,43 +340,50 @@
        "type": "video",
        "src": "video/tails-winston.mp4",
        "poster": "img/p/tails-winston.webp",
-       "ar": 0.5625
+       "ar": 0.5625,
+       "cap": "Creator collab · Winston"
       },
       {
        "type": "video",
        "src": "video/tails-recipe.mp4",
        "poster": "img/p/tails-recipe.webp",
-       "ar": 0.5625
+       "ar": 0.5625,
+       "cap": "Creator collab · Recipe"
       },
       {
        "type": "video",
        "src": "video/tails-sean.mp4",
        "poster": "img/p/tails-sean-poster.webp",
-       "ar": 0.5625
+       "ar": 0.5625,
+       "cap": "Christmas dangers · Sean"
       },
       {
        "type": "video",
        "src": "video/tails-bonfire.mp4",
        "poster": "img/p/tails-bonfire-poster.webp",
-       "ar": 0.9
+       "ar": 0.9,
+       "cap": "Bonfire Night tips"
       }
      ],
      [
       {
        "type": "image",
        "src": "img/p/tails-zara.webp",
-       "ar": 0.707
+       "ar": 0.707,
+       "cap": "Personalised portrait"
       },
       {
        "type": "video",
        "src": "video/tails-stories.mp4",
        "poster": "img/p/tails-stories-poster.webp",
-       "ar": 0.5625
+       "ar": 0.5625,
+       "cap": "Instagram stories"
       },
       {
        "type": "image",
        "src": "img/p/tails-petweek-dexter.webp",
-       "ar": 1.9626168224299065
+       "ar": 1.9626168224299065,
+       "cap": "Pet of the Week · Dexter"
       }
      ]
     ]
