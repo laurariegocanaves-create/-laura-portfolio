@@ -133,9 +133,9 @@
      [
       {
        "type": "video",
-       "src": "video/radisson-2.mp4",
-       "poster": "img/p/radisson-video-2-poster.webp",
-       "ar": 1.5875
+       "src": "video/radisson-hugo.mp4",
+       "poster": "img/p/radisson-hugo-poster.webp",
+       "ar": 1.3333333333333333
       }
      ],
      [
@@ -251,21 +251,33 @@
     "rows": [
      [
       {
+       "type": "video",
+       "src": "video/tedx-leaders.mp4",
+       "poster": "img/p/tedx-leaders-poster.webp",
+       "ar": 0.5625
+      },
+      {
+       "type": "video",
+       "src": "video/tedx-engagement.mp4",
+       "poster": "img/p/tedx-engagement-poster.webp",
+       "ar": 0.5625
+      },
+      {
        "type": "image",
        "src": "img/p/tedxie-1.webp",
        "ar": 0.8
       },
       {
        "type": "image",
-       "src": "img/p/tedxie-2.webp",
-       "ar": 1.5015015015015014
+       "src": "img/p/tedxie-3.webp",
+       "ar": 0.8
       }
      ],
      [
       {
        "type": "image",
-       "src": "img/p/tedxie-3.webp",
-       "ar": 0.8
+       "src": "img/p/tedxie-2.webp",
+       "ar": 1.5015015015015014
       },
       {
        "type": "image",
@@ -308,9 +320,25 @@
    ],
    "media": {
     "mode": "rows",
-    "shrink": 0.82,
+    "shrink": 1,
     "rows": [
      [
+      {
+       "type": "image",
+       "src": "img/p/tails-winston.webp",
+       "ar": 0.5625
+      },
+      {
+       "type": "image",
+       "src": "img/p/tails-recipe.webp",
+       "ar": 0.5625
+      },
+      {
+       "type": "video",
+       "src": "video/tails-sean.mp4",
+       "poster": "img/p/tails-sean-poster.webp",
+       "ar": 0.5625
+      },
       {
        "type": "igpost",
        "src": "video/tails.mp4",
@@ -321,7 +349,9 @@
        "caption": "Bonfire Night can be scary for our dogs! 🎆🐶 Here are a few simple tips…",
        "likes": "80 likes",
        "date": "November 4"
-      },
+      }
+     ],
+     [
       {
        "type": "image",
        "src": "img/p/tails-zara.webp",
@@ -341,9 +371,7 @@
        "avatar": "img/p/tails-avatar.png",
        "handle": "tails.com_uk",
        "ar": 0.5
-      }
-     ],
-     [
+      },
       {
        "type": "image",
        "src": "img/p/tails-petweek.webp",
