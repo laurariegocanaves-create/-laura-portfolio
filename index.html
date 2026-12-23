@@ -125,7 +125,6 @@
   .stats span{font-size:var(--t13);color:var(--mute)}
   .media{position:absolute;left:40px;top:40px;width:470px;height:610px}
   .media .m{position:absolute;background:#dcdad2}
-  .media .mcap{position:absolute;margin:0;font-size:7px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);overflow:hidden;max-height:2.6em}
   .media .m.tph{background:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
   .tph-scr{position:absolute;left:5.57%;top:2.96%;width:89.2%;height:94.25%;border-radius:12% / 5.6%;background:#000;overflow:hidden}
   .media .m img.tph-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
@@ -297,14 +296,14 @@ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const br=v=>esc(v).replace(/\n/g,'<br>');
 const url=v=>String(v||'').replace(/[()"'\s]/g,c=>encodeURIComponent(c));
 // content items -> the shapes the page builders below expect
-const L=m=>{m=m||{};const o={ar:+m.ar||1};if(m.cap)o.cap=String(m.cap);['contain','pos','x','y','w','h','scale'].forEach(k=>{if(m[k]!==undefined&&m[k]!==''&&m[k]!==false)o[k]=m[k];});
+const L=m=>{m=m||{};const o={ar:+m.ar||1};['contain','pos','x','y','w','h','scale'].forEach(k=>{if(m[k]!==undefined&&m[k]!==''&&m[k]!==false)o[k]=m[k];});
  if(m.type==='image')o.i=m.src; else if(m.type==='video'){o.v=m.src;o.poster=m.poster||'';}
  else if(m.type==='igpost')Object.assign(o,{igpost:1,v:m.src,poster:m.poster||'',avatar:m.avatar||'',handle:m.handle||'',caption:m.caption||'',likes:m.likes||'',date:m.date||'',slides:m.slides||7});
  else if(m.type==='stories')Object.assign(o,{ph:1,stories:(m.images||[]).length,imgs:m.images||[],avatar:m.avatar||'',handle:m.handle||''});
  return o;};
 const PROJ=C.pages.filter(pg=>pg.layout==='project'&&!pg.hidden);
 const PROJECTS=PROJ.map(pg=>({name:pg.name||'',thumb:pg.thumb||'',tags:pg.tags||''}));
-const MW=470, MH=610, GAP=10, CAPH=22;
+const MW=470, MH=610, GAP=10;
 function homog(q,w,h){ // map rect (0,0,w,h) onto quad q=[tl,tr,br,bl]
  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q; const dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3;
  const den=dx1*dy2-dx2*dy1, g=(sx*dy2-dx2*sy)/den, hh=(dx1*sy-sx*dy1)/den;
@@ -319,12 +318,11 @@ function mediaEl(m,style,cls=''){if(m.igpost){const ic=(d)=>`<svg viewBox="0 0 2
   :`<div class="m ${cls}" style="${style}"><img src="${m.i}" alt="" loading="lazy" decoding="async"></div>`;}
 function justify(rows,k=1){ // whole images, no cropping; every row exactly the same width so edges line up
   const sumAr=rows.map(r=>r.reduce((a,m)=>a+m.ar,0));
-  const capH=rows.map(r=>r.some(m=>m.cap)?CAPH:0);
-  const heightAt=W=>rows.reduce((t,r,i)=>t+(W-GAP*(r.length-1))/sumAr[i]+capH[i],0)+GAP*(rows.length-1);
+  const heightAt=W=>rows.reduce((t,r,i)=>t+(W-GAP*(r.length-1))/sumAr[i],0)+GAP*(rows.length-1);
   let W=MW*k; if(heightAt(W)>MH*k){let lo=50,hi=MW;for(let i=0;i<40;i++){const m=(lo+hi)/2;heightAt(m)>MH*k?hi=m:lo=m;}W=lo;}
   const x0=(MW-W)/2; let y=(MH-heightAt(W))/2, out='';
   rows.forEach((r,ri)=>{const h=(W-GAP*(r.length-1))/sumAr[ri]; let x=x0;
-    r.forEach((m,j)=>{const w=j===r.length-1? x0+W-x : m.ar*h; out+=mediaEl(m,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`); if(m.cap)out+=`<p class="mcap" style="left:${x}px;top:${y+h+4}px;width:${w}px">${esc(m.cap)}</p>`; x+=w+GAP;}); y+=h+capH[ri]+GAP;});
+    r.forEach((m,j)=>{const w=j===r.length-1? x0+W-x : m.ar*h; out+=mediaEl(m,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`); x+=w+GAP;}); y+=h+GAP;});
   return out;}
 function tiles(t,items){ // equal boxes, each picture fitted whole inside
   const w=(MW-GAP*(t.cols-1))/t.cols, h=w/t.ar, n=Math.ceil(items.length/t.cols), H=n*h+GAP*(n-1); let out='';
