@@ -340,15 +340,10 @@
        "ar": 0.5625
       },
       {
-       "type": "igpost",
-       "src": "video/tails.mp4",
-       "poster": "img/p/tails-video-poster.webp",
-       "ar": 0.5,
-       "avatar": "img/p/tails-avatar.png",
-       "handle": "tails.com_uk",
-       "caption": "Bonfire Night can be scary for our dogs! 🎆🐶 Here are a few simple tips…",
-       "likes": "80 likes",
-       "date": "November 4"
+       "type": "video",
+       "src": "video/tails-bonfire.mp4",
+       "poster": "img/p/tails-bonfire-poster.webp",
+       "ar": 0.9
       }
      ],
      [
@@ -358,19 +353,10 @@
        "ar": 0.707
       },
       {
-       "type": "stories",
-       "images": [
-        "img/p/tails-stories/story-1.webp",
-        "img/p/tails-stories/story-2.webp",
-        "img/p/tails-stories/story-3.webp",
-        "img/p/tails-stories/story-4.webp",
-        "img/p/tails-stories/story-5.webp",
-        "img/p/tails-stories/story-6.webp",
-        "img/p/tails-stories/story-7.webp"
-       ],
-       "avatar": "img/p/tails-avatar.png",
-       "handle": "tails.com_uk",
-       "ar": 0.5
+       "type": "video",
+       "src": "video/tails-stories.mp4",
+       "poster": "img/p/tails-stories-poster.webp",
+       "ar": 0.5625
       },
       {
        "type": "image",
